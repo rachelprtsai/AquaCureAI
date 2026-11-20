@@ -1,8 +1,8 @@
 ---
 title: AquaCure AI 結構健檢師
 emoji: 🏠
-colorFrom: blue
-colorTo: indigo
+colorFrom: yellow
+colorTo: pink
 sdk: static
 pinned: false
 short_description: 老屋壁癌與滲漏水多模態影像智能診斷（Gemma）
