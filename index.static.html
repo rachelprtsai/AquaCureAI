@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaCure AI 結構健檢師｜活潑可愛預覽</title>
+  <meta name="description" content="AquaCure AI 結構健檢師：老屋壁癌與滲漏水多模態影像智能診斷（Gemma 3 12B）高對比活潑風格預覽。" />
+  <style>
+    :root{
+      --bg:#fff9db; --card:#ffffff; --text:#111827; --muted:#374151;
+      --border:#111827; --pink:#ff4fa3; --yellow:#ffd400; --blue:#2563eb; --cyan:#06b6d4;
+      --green:#22c55e; --orange:#ff7a00; --purple:#7c3aed; --red:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text); line-height:1.65;
+      font-family:"Trebuchet MS","Baloo 2","Nunito","Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, #ffe3ef 0 120px, transparent 121px),
+        radial-gradient(circle at 90% 20%, #dbeafe 0 140px, transparent 141px),
+        radial-gradient(circle at 20% 90%, #dcfce7 0 130px, transparent 131px),
+        var(--bg);
+    }
+    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .hero{
+      position:relative; overflow:hidden; color:#111827;
+      background:linear-gradient(135deg,#ffd400 0%,#ff8bd1 45%,#67e8f9 100%);
+      border:4px solid var(--border); border-radius:28px; padding:26px 24px 22px; margin-bottom:18px;
+      box-shadow:8px 8px 0 #111827;
+    }
+    .hero:after{content:"✨"; position:absolute; right:18px; top:12px; font-size:2rem; transform:rotate(10deg)}
+    .hero h1{margin:0 0 8px;font-size:2rem;line-height:1.2;text-shadow:2px 2px 0 #fff}
+    .hero p{margin:0;font-size:1.02rem;font-weight:700;background:rgba(255,255,255,.7);display:inline-block;padding:6px 10px;border-radius:12px;border:2px solid #111827}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .badge{background:#fff;border:2px solid #111827;padding:6px 12px;border-radius:999px;font-size:.9rem;font-weight:700;box-shadow:3px 3px 0 #111827}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px} @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:var(--card); border:3px solid var(--border); border-radius:22px; padding:18px; margin-bottom:16px;
+      box-shadow:6px 6px 0 #111827;
+    }
+    .card h2{margin:0 0 10px;font-size:1.2rem;display:inline-block;background:#fff;border:2px solid #111827;border-radius:999px;padding:4px 12px;box-shadow:3px 3px 0 #111827}
+    .muted{color:var(--muted)} .small{font-size:.95rem}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+    .meta div{background:#dbeafe;border:2px solid #111827;border-radius:14px;padding:10px 12px;font-size:.92rem;font-weight:600}
+    .meta div:nth-child(2){background:#dcfce7}.meta div:nth-child(3){background:#ffe4e6}.meta div:nth-child(4){background:#fef3c7}
+    .imgbox{border:3px solid #111827;border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #111827}
+    .imgbox img{display:block;width:100%;height:auto}
+    .kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .kpi .item{border:2px solid #111827;border-radius:14px;padding:10px;background:#fff}
+    .kpi .label{font-size:.88rem;color:#111827;font-weight:700}
+    .kpi .val{font-size:1.35rem;font-weight:900;color:#111827}
+    .bar{height:12px;background:#e5e7eb;border:2px solid #111827;border-radius:999px;overflow:hidden;margin-top:6px}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#2563eb)}
+    .list{margin:8px 0 0;padding-left:20px} .list li{margin:8px 0}
+    .tag{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-left:6px;border:2px solid #111827;color:#111827}
+    .sev-critical{background:#fecaca} .sev-severe{background:#fed7aa} .sev-moderate{background:#fef08a}
+    .phase{border:3px solid #111827;padding:12px 14px;border-radius:16px;margin:10px 0;box-shadow:4px 4px 0 #111827}
+    .phase:nth-of-type(1){background:#dbeafe}.phase:nth-of-type(2){background:#dcfce7}.phase:nth-of-type(3){background:#fce7f3}
+    .phase h3{margin:0 0 4px;font-size:1rem;color:#111827}
+    .quote{background:#fef08a;border:3px solid #111827;border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 #111827;font-weight:600}
+    .notice{background:#ffedd5;border:3px solid #111827;color:#111827;border-radius:18px;padding:12px 14px;box-shadow:5px 5px 0 #111827}
+    .footer{color:#111827;font-size:.92rem;margin-top:8px;font-weight:600;background:#fff;border:2px dashed #111827;border-radius:14px;padding:10px 12px}
+    code{background:#111827;color:#fff;padding:2px 7px;border-radius:8px;font-weight:700}
+    a{color:#1d4ed8;font-weight:700}
+    strong{color:#111827}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>🏠 AquaCure AI 結構健檢師</h1>
+      <p>20 年老屋結構鑑定與防水抓漏專家｜多模態影像診斷・五維健康雷達・三階段修繕處方（Gemma 3 12B）</p>
+      <div class="badges">
+        <span class="badge">Hugging Face 靜態預覽</span>
+        <span class="badge">預設模型：google/gemma-3-12b-it</span>
+        <span class="badge">完整互動版：React + Vite + Express（見原始碼）</span>
+      </div>
+    </section>
+
+    <div class="notice" style="margin-bottom:16px">
+      <strong>🌟 預覽說明：</strong>這是節省 Space 運算資源的靜態展示畫面，呈現「初始案例」診斷報告樣貌。完整功能（上傳照片即時診斷、線上師傅問答、Gemma 推論）請於本機或具運算配額的環境執行原始碼（需 <code>HF_TOKEN</code>）。
+    </div>
+
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>📋 案例總覽</h2>
+          <div style="font-weight:700;font-size:1.05rem">28年老屋主臥衛浴隔間外牆／窗檯下緣重度壁癌與滲漏水鑑定</div>
+          <div class="meta">
+            <div><strong>報告編號</strong><br><span class="muted">#case-bedroom-bath-28yr</span></div>
+            <div><strong>建物屋齡</strong><br><span class="muted">28 年</span></div>
+            <div><strong>檢測位置</strong><br><span class="muted">主臥室鄰衛浴隔間外牆與鋁窗檯下緣</span></div>
+            <div><strong>建立日期</strong><br><span class="muted">2026-11-05</span></div>
+          </div>
+          <p class="small" style="margin-top:10px"><strong>屋況陳述：</strong>這面牆是主臥室靠近衛浴的外牆，屋齡大約 28 年。最近一兩個月開始油漆一直掉粉，摸起來微濕，特別是有人洗完澡後，牆角泛黃的水痕感覺會擴大。請幫我評估嚴重程度與維修步驟。</p>
+        </section>
+
+        <section class="card">
+          <h2>🔍 外觀病徵辨識</h2>
+          <p class="small muted">窗檯下方及裙樓踢腳區出現嚴重漆面起泡成片剝落，伴隨明顯水泥砂漿粉化、白華（毛狀氫氧化鈣）鹽類結晶析出，窗框接縫處可見深黑色黴斑聚集帶，牆身留有層疊泛黃水漬浸潤圈。</p>
+          <ul class="list small">
+            <li><strong>白華（壁癌）鹼性鹽晶析出</strong><span class="tag sev-critical">critical</span><br><span class="muted">剝落裸露之水泥砂漿粉刷層：水分溶解混凝土內游離氧化鈣，蒸發時化為碳酸鈣白色絨毛結晶，水泥質地已嚴重脆化。</span></li>
+            <li><strong>黑黴斑聚集帶</strong><span class="tag sev-severe">severe</span><br><span class="muted">鋁窗框底座水平矽利康接縫與水泥交界處：黑色點狀及片狀黴群落，顯示長時間高濕狀態。</span></li>
+            <li><strong>漆面大面積起泡與脫皮</strong><span class="tag sev-severe">severe</span><br><span class="muted">窗檯下緣 15~35 公分粉刷面：水氣自背後蒸發，漆膜喪失附著力並碎裂剝落。</span></li>
+            <li><strong>泛黃浸潤水漬擴散圈</strong><span class="tag sev-moderate">moderate</span><br><span class="muted">右下方踢腳板與牆體交接處：洗澡後明顯泛潮之乾濕交界黃痕。</span></li>
+            <li><strong>窗框底角水泥微裂縫</strong><span class="tag sev-moderate">moderate</span><br><span class="muted">窗檯左側陰角向外延伸處：已成為雨水與凝結水之滲入通道。</span></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>💧 滲漏根源與水氣路徑</h2>
+          <p class="small"><strong>主要病因（94% 高度確定）：</strong>衛浴淋浴區地面/牆面防水層老化破損，洗澡用水沿地磚微縫及給排水暗管周邊滲透至背牆；加上窗框下緣矽利康老化雨水微漏雙重夾擊。</p>
+          <p class="small"><strong>水氣路徑：</strong>衛浴淋浴噴濺水 → 磁磚接縫破損處 → 地磚下砂漿層蓄水 → 虹吸上升至隔間牆 → 穿透至臥室乾燥面窗檯下 → 蒸發析出白華碳酸鈣。</p>
+          <p class="small"><strong>結構影響：</strong>28 年混合隔間牆長期受潮恐影響內部鋼筋鈍化膜與結構壽命，宜儘速止水與修復。</p>
+        </section>
+
+        <section class="card">
+          <h2>🛠️ 師傅修繕處方箋（三階段）</h2>
+          <div class="phase"><h3>第一階段：止水與源頭阻斷</h3><div class="small">水管打壓測試、衛浴填縫改環氧樹脂、門檻止水墩、外牆窗框改打 MS Polymer 密封膠。</div></div>
+          <div class="phase"><h3>第二階段：除鹼去霉與基底刮除</h3><div class="small">徹底刮除鬆脫漆膜與白華、除霉與弱酸除鹼中和、清洗後強制乾燥（含水率降至安全範圍）。</div></div>
+          <div class="phase"><h3>第三階段：滲透結晶防水與面漆復原</h3><div class="small">無機矽酸質滲透結晶防水塗料多道、抗鹼補土整平、封閉底漆與防霉透氣面漆。</div></div>
+          <p class="small" style="margin:8px 0 0"><strong>難度：</strong>建議專業泥作師傅　<strong>預算：</strong>NT$ 18,000 ~ 32,000　<strong>工期：</strong>約 4~6 工作天（含乾燥養護）</p>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card">
+          <h2>📸 現場照片（預覽）</h2>
+          <div class="imgbox">
+            <img src="./public/assets/aistudio/_____f96f79e1.jpg" alt="壁癌與滲漏水現場照片" onerror="this.alt='（預覽圖檔無法載入）';this.style.padding='24px';" />
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>📊 五維結構健康雷達</h2>
+          <div class="kpi">
+            <div class="item"><div class="label">潮濕滲透度</div><div class="val">84</div><div class="bar"><i style="width:84%"></i></div></div>
+            <div class="item"><div class="label">表面粉化度</div><div class="val">88</div><div class="bar"><i style="width:88%"></i></div></div>
+            <div class="item"><div class="label">鋼筋受損風險</div><div class="val">42</div><div class="bar"><i style="width:42%"></i></div></div>
+            <div class="item"><div class="label">黴菌致敏危害</div><div class="val">78</div><div class="bar"><i style="width:78%"></i></div></div>
+            <div class="item" style="grid-column:1/-1"><div class="label">修繕急迫度</div><div class="val" style="color:var(--rose)">85 / 100</div><div class="bar"><i style="width:85%;background:linear-gradient(90deg,#fb7185,#be123c)"></i></div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>📣 師傅語音播報摘要</h2>
+          <div class="quote small">「業主您好，我是老陳師傅。您這面牆已經是典型的『衛浴暗滲外溢型壁癌』，加上窗檯接縫漏水雙重影響！油漆起泡掉粉代表水氣天天在跑，黑黴菌更會影響呼吸道。第一步千萬別自己買漆硬刷，一定要先把衛浴磁磚填縫跟窗檯矽利康封死止水，讓牆體陰乾後上矽酸質結晶塗料，才能徹底斷根喔！」</div>
+        </section>
+
+        <section class="card">
+          <h2>🧩 專案資訊</h2>
+          <ul class="list small">
+            <li>預設推論模型：<code>google/gemma-3-12b-it</code></li>
+            <li>完整互動版：React 19 + Vite + Express（`server.ts`）</li>
+            <li>本機啟動：<code>npm install</code> → 設定 <code>HF_TOKEN</code> → <code>npm run dev</code></li>
+            <li>原始碼已包含 Docker 部署設定（供有配額環境使用）</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <p class="footer">AquaCure AI 結構健檢師 · 靜態預覽頁面（供 Hugging Face Space 展示）｜本報告內容為示例案例，實際鑑定應以現場勘查與專業儀器檢測為準。</p>
+  </div>
+</body>
+</html>
