@@ -3,8 +3,7 @@ title: AquaCure AI 結構健檢師
 emoji: 🏠
 colorFrom: blue
 colorTo: indigo
-sdk: docker
-app_port: 7860
+sdk: static
 pinned: false
 short_description: 老屋壁癌與滲漏水多模態影像智能診斷（Gemma）
 ---
@@ -50,10 +49,11 @@ short_description: 老屋壁癌與滲漏水多模態影像智能診斷（Gemma�
 
 > 未設定 `HF_TOKEN` 時，`/api/diagnose` 會回傳內建範例案例資料（fallback），`/api/ask-master` 會回傳模擬回覆，方便在無金鑰環境下檢視 UI。
 
-## Hugging Face Spaces 部署（Docker）
-- Space SDK 設為 `docker`，`app_port` 為 `7860`
-- 在 Space Secrets 設定 `HF_TOKEN`（必要時設定 `HF_MODEL`）
-- 以 Dockerfile 建置並執行 `npm run build` + `npm start`
+## Hugging Face Spaces 部署
+- **目前（靜態預覽）**：Space SDK 設為 `static`，以 `index.html` 提供 AquaCure AI 診斷報告預覽畫面（節省運算資源）。
+- **完整互動版（本機/伺服器）**：保留 React + Vite + Express 原始碼與 `Dockerfile`，可在本機或具備運算配額的環境執行（需 `HF_TOKEN` 以啟用 Gemma 推論）。
+  - 本機：`npm install` → 設定 `.env`（`HF_TOKEN`, `HF_MODEL=google/gemma-3-12b-it`）→ `npm run dev`
+  - Docker：`docker build -t aquacure . && docker run -p 7860:7860 -e HF_TOKEN=... aquacure`
 
 ## 模型選用建議
 - **`google/gemma-3-12b-it`（目前預設）**：在品質與成本/延遲間取得平衡的多模態 Gemma 3 指令模型，支援影像輸入，適合作為本專案在 HF Space 上的預設推論模型。
