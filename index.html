@@ -3,33 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaCure AI 結構健檢師｜靜態預覽</title>
-  <meta name="description" content="AquaCure AI 結構健檢師：老屋壁癌與滲漏水多模態影像智能診斷（Gemma 3 12B）靜態預覽。" />
+  <title>AquaCure AI 結構健檢師｜活潑可愛預覽</title>
+  <meta name="description" content="AquaCure AI 結構健檢師：老屋壁癌與滲漏水多模態影像智能診斷（Gemma 3 12B）高對比活潑風格預覽。" />
   <style>
-    :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--cyan:#0e7490;--cyan2:#155e75;--rose:#be123c;--amber:#b45309;--emerald:#047857;}
-    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-    .wrap{max-width:1100px;margin:0 auto;padding:24px}
-    .hero{background:linear-gradient(135deg,#083344,#0e7490);color:#fff;border-radius:16px;padding:24px 24px 20px;margin-bottom:18px}
-    .hero h1{margin:0 0 6px;font-size:1.6rem} .hero p{margin:0;color:#cffafe}
-    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;font-size:.85rem}
+    :root{
+      --bg:#fff9db; --card:#ffffff; --text:#111827; --muted:#374151;
+      --border:#111827; --pink:#ff4fa3; --yellow:#ffd400; --blue:#2563eb; --cyan:#06b6d4;
+      --green:#22c55e; --orange:#ff7a00; --purple:#7c3aed; --red:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text); line-height:1.65;
+      font-family:"Trebuchet MS","Baloo 2","Nunito","Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, #ffe3ef 0 120px, transparent 121px),
+        radial-gradient(circle at 90% 20%, #dbeafe 0 140px, transparent 141px),
+        radial-gradient(circle at 20% 90%, #dcfce7 0 130px, transparent 131px),
+        var(--bg);
+    }
+    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .hero{
+      position:relative; overflow:hidden; color:#111827;
+      background:linear-gradient(135deg,#ffd400 0%,#ff8bd1 45%,#67e8f9 100%);
+      border:4px solid var(--border); border-radius:28px; padding:26px 24px 22px; margin-bottom:18px;
+      box-shadow:8px 8px 0 #111827;
+    }
+    .hero:after{content:"✨"; position:absolute; right:18px; top:12px; font-size:2rem; transform:rotate(10deg)}
+    .hero h1{margin:0 0 8px;font-size:2rem;line-height:1.2;text-shadow:2px 2px 0 #fff}
+    .hero p{margin:0;font-size:1.02rem;font-weight:700;background:rgba(255,255,255,.7);display:inline-block;padding:6px 10px;border-radius:12px;border:2px solid #111827}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .badge{background:#fff;border:2px solid #111827;padding:6px 12px;border-radius:999px;font-size:.9rem;font-weight:700;box-shadow:3px 3px 0 #111827}
     .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px} @media(max-width:900px){.grid{grid-template-columns:1fr}}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-    .card h2{margin:0 0 10px;font-size:1.1rem} .muted{color:var(--muted)} .small{font-size:.92rem}
-    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px} .meta div{background:#f1f5f9;border-radius:10px;padding:8px 10px;font-size:.9rem}
-    .imgbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f1f5f9} .imgbox img{display:block;width:100%;height:auto}
-    .kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px} .kpi .item{border:1px solid var(--line);border-radius:10px;padding:10px}
-    .kpi .label{font-size:.85rem;color:var(--muted)} .kpi .val{font-size:1.25rem;font-weight:700}
-    .bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px} .bar > i{display:block;height:100%;background:linear-gradient(90deg,#06b6d4,#0e7490)}
-    .list{margin:8px 0 0;padding-left:18px} .list li{margin:4px 0}
-    .tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;margin-left:6px;border:1px solid}
-    .sev-critical{color:#9f1239;background:#fff1f2;border-color:#fecdd3} .sev-severe{color:#9a3412;background:#fff7ed;border-color:#fed7aa} .sev-moderate{color:#92400e;background:#fffbeb;border-color:#fde68a}
-    .phase{border-left:4px solid var(--cyan);padding:10px 12px;background:#f0f9ff;border-radius:8px;margin:10px 0}
-    .phase h3{margin:0 0 4px;font-size:1rem;color:var(--cyan2)} .quote{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:12px 14px}
-    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:12px 14px}
-    .footer{color:var(--muted);font-size:.9rem;margin-top:8px}
-    code{background:#e2e8f0;padding:1px 6px;border-radius:6px}
-    a{color:#0e7490}
+    .card{
+      background:var(--card); border:3px solid var(--border); border-radius:22px; padding:18px; margin-bottom:16px;
+      box-shadow:6px 6px 0 #111827;
+    }
+    .card h2{margin:0 0 10px;font-size:1.2rem;display:inline-block;background:#fff;border:2px solid #111827;border-radius:999px;padding:4px 12px;box-shadow:3px 3px 0 #111827}
+    .muted{color:var(--muted)} .small{font-size:.95rem}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+    .meta div{background:#dbeafe;border:2px solid #111827;border-radius:14px;padding:10px 12px;font-size:.92rem;font-weight:600}
+    .meta div:nth-child(2){background:#dcfce7}.meta div:nth-child(3){background:#ffe4e6}.meta div:nth-child(4){background:#fef3c7}
+    .imgbox{border:3px solid #111827;border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #111827}
+    .imgbox img{display:block;width:100%;height:auto}
+    .kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .kpi .item{border:2px solid #111827;border-radius:14px;padding:10px;background:#fff}
+    .kpi .label{font-size:.88rem;color:#111827;font-weight:700}
+    .kpi .val{font-size:1.35rem;font-weight:900;color:#111827}
+    .bar{height:12px;background:#e5e7eb;border:2px solid #111827;border-radius:999px;overflow:hidden;margin-top:6px}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#2563eb)}
+    .list{margin:8px 0 0;padding-left:20px} .list li{margin:8px 0}
+    .tag{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-left:6px;border:2px solid #111827;color:#111827}
+    .sev-critical{background:#fecaca} .sev-severe{background:#fed7aa} .sev-moderate{background:#fef08a}
+    .phase{border:3px solid #111827;padding:12px 14px;border-radius:16px;margin:10px 0;box-shadow:4px 4px 0 #111827}
+    .phase:nth-of-type(1){background:#dbeafe}.phase:nth-of-type(2){background:#dcfce7}.phase:nth-of-type(3){background:#fce7f3}
+    .phase h3{margin:0 0 4px;font-size:1rem;color:#111827}
+    .quote{background:#fef08a;border:3px solid #111827;border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 #111827;font-weight:600}
+    .notice{background:#ffedd5;border:3px solid #111827;color:#111827;border-radius:18px;padding:12px 14px;box-shadow:5px 5px 0 #111827}
+    .footer{color:#111827;font-size:.92rem;margin-top:8px;font-weight:600;background:#fff;border:2px dashed #111827;border-radius:14px;padding:10px 12px}
+    code{background:#111827;color:#fff;padding:2px 7px;border-radius:8px;font-weight:700}
+    a{color:#1d4ed8;font-weight:700}
+    strong{color:#111827}
   </style>
 </head>
 <body>
@@ -44,14 +77,14 @@
       </div>
     </section>
 
-    <div class="notice card" style="margin-bottom:16px">
-      <strong>預覽說明：</strong>此頁為節省 Space 運算資源的靜態展示畫面，呈現「初始案例」診斷報告樣貌。完整功能（上傳照片即時診斷、線上師傅問答、Gemma 推論）請於本機或具運算配額的環境執行原始碼（需 <code>HF_TOKEN</code>）。
+    <div class="notice" style="margin-bottom:16px">
+      <strong>🌟 預覽說明：</strong>這是節省 Space 運算資源的靜態展示畫面，呈現「初始案例」診斷報告樣貌。完整功能（上傳照片即時診斷、線上師傅問答、Gemma 推論）請於本機或具運算配額的環境執行原始碼（需 <code>HF_TOKEN</code>）。
     </div>
 
     <div class="grid">
       <div>
         <section class="card">
-          <h2>案例總覽</h2>
+          <h2>📋 案例總覽</h2>
           <div style="font-weight:700;font-size:1.05rem">28年老屋主臥衛浴隔間外牆／窗檯下緣重度壁癌與滲漏水鑑定</div>
           <div class="meta">
             <div><strong>報告編號</strong><br><span class="muted">#case-bedroom-bath-28yr</span></div>
@@ -63,7 +96,7 @@
         </section>
 
         <section class="card">
-          <h2>外觀病徵辨識</h2>
+          <h2>🔍 外觀病徵辨識</h2>
           <p class="small muted">窗檯下方及裙樓踢腳區出現嚴重漆面起泡成片剝落，伴隨明顯水泥砂漿粉化、白華（毛狀氫氧化鈣）鹽類結晶析出，窗框接縫處可見深黑色黴斑聚集帶，牆身留有層疊泛黃水漬浸潤圈。</p>
           <ul class="list small">
             <li><strong>白華（壁癌）鹼性鹽晶析出</strong><span class="tag sev-critical">critical</span><br><span class="muted">剝落裸露之水泥砂漿粉刷層：水分溶解混凝土內游離氧化鈣，蒸發時化為碳酸鈣白色絨毛結晶，水泥質地已嚴重脆化。</span></li>
@@ -75,14 +108,14 @@
         </section>
 
         <section class="card">
-          <h2>推測滲漏根源與水氣路徑</h2>
+          <h2>💧 滲漏根源與水氣路徑</h2>
           <p class="small"><strong>主要病因（94% 高度確定）：</strong>衛浴淋浴區地面/牆面防水層老化破損，洗澡用水沿地磚微縫及給排水暗管周邊滲透至背牆；加上窗框下緣矽利康老化雨水微漏雙重夾擊。</p>
           <p class="small"><strong>水氣路徑：</strong>衛浴淋浴噴濺水 → 磁磚接縫破損處 → 地磚下砂漿層蓄水 → 虹吸上升至隔間牆 → 穿透至臥室乾燥面窗檯下 → 蒸發析出白華碳酸鈣。</p>
           <p class="small"><strong>結構影響：</strong>28 年混合隔間牆長期受潮恐影響內部鋼筋鈍化膜與結構壽命，宜儘速止水與修復。</p>
         </section>
 
         <section class="card">
-          <h2>師傅修繕處方箋（三階段）</h2>
+          <h2>🛠️ 師傅修繕處方箋（三階段）</h2>
           <div class="phase"><h3>第一階段：止水與源頭阻斷</h3><div class="small">水管打壓測試、衛浴填縫改環氧樹脂、門檻止水墩、外牆窗框改打 MS Polymer 密封膠。</div></div>
           <div class="phase"><h3>第二階段：除鹼去霉與基底刮除</h3><div class="small">徹底刮除鬆脫漆膜與白華、除霉與弱酸除鹼中和、清洗後強制乾燥（含水率降至安全範圍）。</div></div>
           <div class="phase"><h3>第三階段：滲透結晶防水與面漆復原</h3><div class="small">無機矽酸質滲透結晶防水塗料多道、抗鹼補土整平、封閉底漆與防霉透氣面漆。</div></div>
@@ -92,14 +125,14 @@
 
       <aside>
         <section class="card">
-          <h2>現場照片（預覽）</h2>
+          <h2>📸 現場照片（預覽）</h2>
           <div class="imgbox">
             <img src="./public/assets/aistudio/_____f96f79e1.jpg" alt="壁癌與滲漏水現場照片" onerror="this.alt='（預覽圖檔無法載入）';this.style.padding='24px';" />
           </div>
         </section>
 
         <section class="card">
-          <h2>五維結構健康雷達</h2>
+          <h2>📊 五維結構健康雷達</h2>
           <div class="kpi">
             <div class="item"><div class="label">潮濕滲透度</div><div class="val">84</div><div class="bar"><i style="width:84%"></i></div></div>
             <div class="item"><div class="label">表面粉化度</div><div class="val">88</div><div class="bar"><i style="width:88%"></i></div></div>
@@ -110,12 +143,12 @@
         </section>
 
         <section class="card">
-          <h2>師傅語音播報摘要</h2>
+          <h2>📣 師傅語音播報摘要</h2>
           <div class="quote small">「業主您好，我是老陳師傅。您這面牆已經是典型的『衛浴暗滲外溢型壁癌』，加上窗檯接縫漏水雙重影響！油漆起泡掉粉代表水氣天天在跑，黑黴菌更會影響呼吸道。第一步千萬別自己買漆硬刷，一定要先把衛浴磁磚填縫跟窗檯矽利康封死止水，讓牆體陰乾後上矽酸質結晶塗料，才能徹底斷根喔！」</div>
         </section>
 
         <section class="card">
-          <h2>專案資訊</h2>
+          <h2>🧩 專案資訊</h2>
           <ul class="list small">
             <li>預設推論模型：<code>google/gemma-3-12b-it</code></li>
             <li>完整互動版：React 19 + Vite + Express（`server.ts`）</li>

@@ -28,7 +28,7 @@ export default function App() {
   const isInitial = report.id === INITIAL_USER_CASE.id;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-yellow-50 text-gray-900 flex flex-col font-sans" style={{ backgroundImage: 'radial-gradient(circle at 10% 10%, #ffe3ef 0 120px, transparent 121px), radial-gradient(circle at 90% 20%, #dbeafe 0 140px, transparent 141px), radial-gradient(circle at 20% 90%, #dcfce7 0 130px, transparent 131px)' }}>
       {/* Top Header */}
       <Header
         onNewDiagnosis={() => setIsNewModalOpen(true)}
@@ -40,7 +40,7 @@ export default function App() {
       {/* Main Content Viewport */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Case Context & KPI Strip */}
-        <section className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+        <section className="bg-white rounded-2xl border-4 border-gray-900 p-5 sm:p-6" style={{ boxShadow: '6px 6px 0 #111827' }}>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
               <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
