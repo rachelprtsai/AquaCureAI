@@ -11,6 +11,7 @@ import { MasterQnA } from './components/MasterQnA';
 import { NewInspectionModal } from './components/NewInspectionModal';
 import { CertificateExportModal } from './components/CertificateExportModal';
 import { PrescreenBars } from './components/PrescreenPanel';
+import { OwnerSummary } from './components/OwnerSummary';
 import {
   ShieldAlert,
   Clock,
@@ -66,7 +67,7 @@ export default function App() {
               </span>
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">
                 <CheckCircle2 className="w-4 h-4 text-cyan-600" />
-                <span>20年抓漏師傅多模態認證</span>
+                <span>AI 輔助判讀，僅供參考</span>
               </span>
             </div>
           </div>
@@ -79,6 +80,9 @@ export default function App() {
             </div>
           )}
         </section>
+
+        {/* Owner-facing plain-language summary (frontend-design Skill) */}
+        <OwnerSummary report={report} />
 
         {/* Section 1: Multimodal Photo Inspection Viewer */}
         <section id="section-symptoms" className="scroll-mt-20">
