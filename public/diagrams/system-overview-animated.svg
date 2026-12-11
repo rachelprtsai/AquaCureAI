@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1830" width="1600" height="1830" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<radialGradient id="g1" cx="15%" cy="5%" r="60%"><stop offset="0" stop-color="#0e7490" stop-opacity=".45"/><stop offset="1" stop-color="#0b1120" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="90%" cy="45%" r="50%"><stop offset="0" stop-color="#6d28d9" stop-opacity=".35"/><stop offset="1" stop-color="#0b1120" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="1"/></pattern>
+<linearGradient id="mood" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#67e8f9" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+<style>
+.ttl{font-size:38px;font-weight:900;fill:url(#title)}
+.sub{font-size:17px;fill:#94a3b8}
+.num{font-size:13px;font-weight:800;letter-spacing:2px}
+.sec{font-size:24px;font-weight:800;fill:#f1f5f9}
+.h{font-size:17px;font-weight:700;fill:#f1f5f9}
+.hs{font-size:15px;font-weight:700;fill:#f1f5f9}
+.b{font-size:14px;fill:#cbd5e1}
+.s{font-size:13px;fill:#94a3b8}
+.xs{font-size:12px;fill:#94a3b8}
+.chip{font-size:12.5px;font-weight:700}
+.big{font-size:30px;font-weight:900}
+.zone{font-size:15px;font-weight:800}
+.flow{stroke-dasharray:8 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.75}}
+.fade{opacity:0;animation:fadeup .9s ease-out forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.step{animation:stepglow 6s ease-in-out infinite}
+@keyframes stepglow{0%,12%{stroke-opacity:1;stroke-width:3.5}20%,100%{stroke-opacity:.6;stroke-width:1.5}}
+.draw{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3s ease-out .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.shine{animation:shine 4s linear infinite}
+@keyframes shine{from{transform:translateX(-400px)}to{transform:translateX(1700px)}}
+.spin{animation:spin 12s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></defs>
+<rect width="1600" height="1830" fill="#0b1120"/><rect width="1600" height="1830" fill="url(#grid)" opacity=".55"/><rect width="1600" height="1830" fill="url(#g1)"/><rect width="1600" height="1830" fill="url(#g2)"/>
+<circle cx="72" cy="72" r="30" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="1.5"/>
+<circle cx="72" cy="72" r="30" fill="none" stroke="#22d3ee" stroke-width="1.5"><animate attributeName="r" values="30;40" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(55.5,55.5) scale(1.375)" fill="none" stroke="#22d3ee" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></g>
+<circle cx="72" cy="72" r="38" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 10" class="spin"/>
+<text x="118" y="70" class="ttl">AquaCure AI 結構健檢師</text>
+<text x="120" y="104" class="sub">系統全貌：問題與理念 · 運作機制 · 系統架構 · 理論基礎 · 資料累積</text>
+<rect x="900" y="58" width="139" height="26" rx="13" fill="#22d3ee" fill-opacity="0.15" stroke="#22d3ee" stroke-opacity="0.6"/>
+<text x="969.5" y="75.5" class="chip" text-anchor="middle" style="fill:#22d3ee">多模態生成式 AI</text>
+<rect x="1049" y="58" width="217" height="26" rx="13" fill="#a78bfa" fill-opacity="0.15" stroke="#a78bfa" stroke-opacity="0.6"/>
+<text x="1157.5" y="75.5" class="chip" text-anchor="middle" style="fill:#a78bfa">Transformers.js</text>
+<rect x="1276" y="58" width="165" height="26" rx="13" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-opacity="0.6"/>
+<text x="1358.5" y="75.5" class="chip" text-anchor="middle" style="fill:#fbbf24">Gemma 3 12B</text>
+<rect x="1451" y="58" width="74" height="26" rx="13" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.6"/>
+<text x="1488.0" y="75.5" class="chip" text-anchor="middle" style="fill:#34d399">人機協作</text>
+<g class="fade" style="animation-delay:0.00s">
+<rect x="40" y="146" width="6" height="50" rx="3" fill="#fb923c"/>
+<text x="60" y="160" class="num" style="fill:#fb923c">01  WHY</text>
+<text x="60" y="192" class="sec">問題與理念</text>
+<text x="205" y="192" class="s">屋主看不懂牆上的警訊，也很難跟師傅溝通</text>
+<rect x="40" y="210" width="280" height="120" rx="14" fill="#0f172a" fill-opacity="1" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="80" cy="252" r="22" fill="#fb923c" fill-opacity="0.14" stroke="#fb923c" stroke-width="1.5"/>
+<circle cx="80" cy="252" r="22" fill="none" stroke="#fb923c" stroke-width="1.5"><animate attributeName="r" values="22;32" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(67.9,239.9) scale(1.0083333333333335)" fill="none" stroke="#fb923c" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g>
+<text x="114" y="258" class="h">老屋問題普遍</text>
+<text x="62" y="290" class="b">30 年以上住宅約占</text>
+<text x="62" y="318" class="big" style="fill:#fb923c">61.36%</text>
+<rect x="340" y="210" width="280" height="120" rx="14" fill="#0f172a" fill-opacity="1" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="380" cy="252" r="22" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5"/>
+<circle cx="380" cy="252" r="22" fill="none" stroke="#fbbf24" stroke-width="1.5"><animate attributeName="r" values="22;32" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(367.9,239.9) scale(1.0083333333333335)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>
+<text x="414" y="258" class="h">病徵外觀相近</text>
+<text x="362" y="290" class="b">白華、水漬、黴斑、裂縫</text>
+<text x="362" y="312" class="b">難以分辨</text>
+<rect x="640" y="210" width="280" height="120" rx="14" fill="#0f172a" fill-opacity="1" stroke="#f472b6" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="680" cy="252" r="22" fill="#f472b6" fill-opacity="0.14" stroke="#f472b6" stroke-width="1.5"/>
+<circle cx="680" cy="252" r="22" fill="none" stroke="#f472b6" stroke-width="1.5"><animate attributeName="r" values="22;32" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(667.9,239.9) scale(1.0083333333333335)" fill="none" stroke="#f472b6" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M6 8l-3 6h6zM18 8l-3 6h6z"/></g>
+<text x="714" y="258" class="h">資訊落差</text>
+<text x="662" y="290" class="b">不知道水從哪來、</text>
+<text x="662" y="312" class="b">要花多少、找誰修</text>
+<path d="M934,270 H960" class="flow" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="966" y="210" width="594" height="120" rx="14" fill="#052e2b" fill-opacity="0.6" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="1010" cy="252" r="22" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="1.5"/>
+<circle cx="1010" cy="252" r="22" fill="none" stroke="#34d399" stroke-width="1.5"><animate attributeName="r" values="22;32" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(997.9,239.9) scale(1.0083333333333335)" fill="none" stroke="#34d399" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></g>
+<text x="1044" y="250" class="h">理念：讓屋主看得懂牆上的警訊</text>
+<text x="990" y="286" class="b">把照片與屋況，轉成白話的風險、成因、預算與工序。</text>
+<text x="990" y="310" class="b" style="fill:#6ee7b7">AI 只做輔助判讀，最後以師傅現場檢查為準。</text>
+</g>
+<g class="fade" style="animation-delay:0.35s">
+<rect x="40" y="356" width="6" height="50" rx="3" fill="#22d3ee"/>
+<text x="60" y="370" class="num" style="fill:#22d3ee">02  HOW</text>
+<text x="60" y="402" class="sec">運作機制</text>
+<text x="180" y="402" class="s">照片進來 → 兩段式 AI 判讀 → 看得懂的報告出去</text>
+<path d="M110,480 C260,492 330,460 500,454 S800,440 1000,436 S1350,422 1490,418" fill="none" stroke="url(#mood)" stroke-width="3" filter="url(#glow)" class="draw" id="moodpath"/>
+<circle r="7" fill="#fff" filter="url(#glow)"><animateMotion dur="6s" repeatCount="indefinite" path="M110,480 C260,492 330,460 500,454 S800,440 1000,436 S1350,422 1490,418"/></circle>
+<circle cx="110" cy="480" r="6" fill="#fb923c" filter="url(#glow)"/>
+<text x="122" y="468" class="s" style="fill:#fb923c">😟 擔心：嚴不嚴重？</text>
+<circle cx="500" cy="454" r="6" fill="#fbbf24" filter="url(#glow)"/>
+<text x="512" y="442" class="s" style="fill:#fbbf24">🤔 好奇：AI 怎麼看？</text>
+<circle cx="1000" cy="436" r="6" fill="#a3e635" filter="url(#glow)"/>
+<text x="1012" y="424" class="s" style="fill:#a3e635">🙂 看懂了</text>
+<circle cx="1490" cy="418" r="6" fill="#34d399" filter="url(#glow)"/>
+<text x="1478" y="406" class="s" text-anchor="end" style="fill:#34d399">😌 知道下一步</text>
+<text x="60" y="510" class="xs">使用者心情</text>
+<rect x="40" y="530" width="224" height="150" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-opacity=".6" stroke-width="1.5" class="step" style="animation-delay:0s" filter="url(#glow)"/>
+<circle cx="152.0" cy="572" r="26" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-width="1.5"/>
+<circle cx="152.0" cy="572" r="26" fill="none" stroke="#60a5fa" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(137.7,557.7) scale(1.1916666666666667)" fill="none" stroke="#60a5fa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g>
+<text x="152.0" y="622" class="h" text-anchor="middle">拍照上傳</text>
+<text x="152.0" y="646" class="s" text-anchor="middle">自動縮成 1280px</text>
+<text x="152.0" y="666" class="s" text-anchor="middle">或選範例案例</text>
+<text x="54" y="552" class="num" style="fill:#60a5fa">01</text>
+<path d="M268,605 H292" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<circle r="4" fill="#60a5fa" filter="url(#glow)"><animateMotion dur="1s" begin="0.0s" repeatCount="indefinite" path="M268,605 H292"/></circle>
+<rect x="296" y="530" width="224" height="150" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.5" class="step" style="animation-delay:1s" filter="url(#glow)"/>
+<circle cx="408.0" cy="572" r="26" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="1.5"/>
+<circle cx="408.0" cy="572" r="26" fill="none" stroke="#22d3ee" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(393.7,557.7) scale(1.1916666666666667)" fill="none" stroke="#22d3ee" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><rect x="10" y="10" width="4" height="4"/></g>
+<text x="408.0" y="622" class="h" text-anchor="middle">AI 影像初篩</text>
+<text x="408.0" y="646" class="s" text-anchor="middle">瀏覽器本機 CLIP</text>
+<text x="408.0" y="666" class="s" text-anchor="middle">6 類病徵＋信心度</text>
+<text x="310" y="552" class="num" style="fill:#22d3ee">02</text>
+<path d="M524,605 H548" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<circle r="4" fill="#22d3ee" filter="url(#glow)"><animateMotion dur="1s" begin="0.3s" repeatCount="indefinite" path="M524,605 H548"/></circle>
+<rect x="552" y="530" width="224" height="150" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-opacity=".6" stroke-width="1.5" class="step" style="animation-delay:2s" filter="url(#glow)"/>
+<circle cx="664.0" cy="572" r="26" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-width="1.5"/>
+<circle cx="664.0" cy="572" r="26" fill="none" stroke="#60a5fa" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(649.7,557.7) scale(1.1916666666666667)" fill="none" stroke="#60a5fa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g>
+<text x="664.0" y="622" class="h" text-anchor="middle">補充屋況</text>
+<text x="664.0" y="646" class="s" text-anchor="middle">屋齡、位置</text>
+<text x="664.0" y="666" class="s" text-anchor="middle">下雨、洗澡、水管</text>
+<text x="566" y="552" class="num" style="fill:#60a5fa">03</text>
+<path d="M780,605 H804" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<circle r="4" fill="#60a5fa" filter="url(#glow)"><animateMotion dur="1s" begin="0.6s" repeatCount="indefinite" path="M780,605 H804"/></circle>
+<rect x="808" y="530" width="224" height="150" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-opacity=".6" stroke-width="1.5" class="step" style="animation-delay:3s" filter="url(#glow)"/>
+<circle cx="920.0" cy="572" r="26" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-width="1.5"/>
+<circle cx="920.0" cy="572" r="26" fill="none" stroke="#a78bfa" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(905.7,557.7) scale(1.1916666666666667)" fill="none" stroke="#a78bfa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/></g>
+<text x="920.0" y="622" class="h" text-anchor="middle">專家鑑定</text>
+<text x="920.0" y="646" class="s" text-anchor="middle">Gemma 3 12B</text>
+<text x="920.0" y="666" class="s" text-anchor="middle">照片＋情境＋初篩</text>
+<text x="822" y="552" class="num" style="fill:#a78bfa">04</text>
+<path d="M1036,605 H1060" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<circle r="4" fill="#a78bfa" filter="url(#glow)"><animateMotion dur="1s" begin="0.8999999999999999s" repeatCount="indefinite" path="M1036,605 H1060"/></circle>
+<rect x="1064" y="530" width="224" height="150" rx="14" fill="#0f172a" stroke="#fbbf24" stroke-opacity=".6" stroke-width="1.5" class="step" style="animation-delay:4s" filter="url(#glow)"/>
+<circle cx="1176.0" cy="572" r="26" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5"/>
+<circle cx="1176.0" cy="572" r="26" fill="none" stroke="#fbbf24" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(1161.7,557.7) scale(1.1916666666666667)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 6-3 10H7L4 9z"/><path d="M12 8l4 3-1.5 5h-5L8 11z"/></g>
+<text x="1176.0" y="622" class="h" text-anchor="middle">鑑定報告</text>
+<text x="1176.0" y="646" class="s" text-anchor="middle">五大區塊</text>
+<text x="1176.0" y="666" class="s" text-anchor="middle">白話結論先看</text>
+<text x="1078" y="552" class="num" style="fill:#fbbf24">05</text>
+<path d="M1292,605 H1316" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<circle r="4" fill="#fbbf24" filter="url(#glow)"><animateMotion dur="1s" begin="1.2s" repeatCount="indefinite" path="M1292,605 H1316"/></circle>
+<rect x="1320" y="530" width="224" height="150" rx="14" fill="#0f172a" stroke="#34d399" stroke-opacity=".6" stroke-width="1.5" class="step" style="animation-delay:5s" filter="url(#glow)"/>
+<circle cx="1432.0" cy="572" r="26" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="1.5"/>
+<circle cx="1432.0" cy="572" r="26" fill="none" stroke="#34d399" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(1417.7,557.7) scale(1.1916666666666667)" fill="none" stroke="#34d399" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g>
+<text x="1432.0" y="622" class="h" text-anchor="middle">行動與回饋</text>
+<text x="1432.0" y="646" class="s" text-anchor="middle">語音播報、鑑定書</text>
+<text x="1432.0" y="666" class="s" text-anchor="middle">回饋與我的紀錄</text>
+<text x="1334" y="552" class="num" style="fill:#34d399">06</text>
+<text x="40" y="738" class="hs">報告內容</text>
+<rect x="130" y="720" width="243" height="26" rx="13" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.6"/>
+<text x="251.5" y="737.5" class="chip" text-anchor="middle" style="fill:#34d399">屋主重點：嚴重度・水從哪來・花多少</text>
+<rect x="383" y="720" width="74" height="26" rx="13" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-opacity="0.6"/>
+<text x="420.0" y="737.5" class="chip" text-anchor="middle" style="fill:#fbbf24">病徵判讀</text>
+<rect x="467" y="720" width="269" height="26" rx="13" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-opacity="0.6"/>
+<text x="601.5" y="737.5" class="chip" text-anchor="middle" style="fill:#fbbf24">五維雷達：潮濕・粉化・鋼筋・黴菌・急迫</text>
+<rect x="746" y="720" width="139" height="26" rx="13" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-opacity="0.6"/>
+<text x="815.5" y="737.5" class="chip" text-anchor="middle" style="fill:#fbbf24">滲漏根因與水氣路徑</text>
+<rect x="895" y="720" width="152" height="26" rx="13" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-opacity="0.6"/>
+<text x="971.0" y="737.5" class="chip" text-anchor="middle" style="fill:#fbbf24">三階段修繕處方與預算</text>
+</g>
+<g class="fade" style="animation-delay:0.70s">
+<rect x="40" y="786" width="6" height="50" rx="3" fill="#a78bfa"/>
+<text x="60" y="800" class="num" style="fill:#a78bfa">03  WHAT</text>
+<text x="60" y="832" class="sec">系統架構</text>
+<text x="180" y="832" class="s">三個執行位置，照片初篩不離開裝置</text>
+<rect x="40" y="850" width="640" height="330" rx="14" fill="#083344" fill-opacity="0.35" stroke="#22d3ee" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(60,866) scale(0.9166666666666666)" fill="none" stroke="#22d3ee" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g>
+<text x="92" y="883" class="zone" style="fill:#22d3ee">使用者瀏覽器（手機／電腦）</text>
+<rect x="64" y="906" width="592" height="84" rx="14" fill="#0f172a" fill-opacity="1" stroke="#475569" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(84,924) scale(1.0)" fill="none" stroke="#e2e8f0" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="120" y="942" class="hs">React 前端（Vite・TypeScript・Tailwind）</text>
+<text x="120" y="966" class="s">上傳縮圖・填寫屋況・顯示報告・語音播報・鑑定書列印・使用者回饋</text>
+<rect x="64" y="1020" width="284" height="136" rx="14" fill="#0f172a" fill-opacity="1" stroke="#22d3ee" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(84,1036) scale(1.0)" fill="none" stroke="#22d3ee" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><rect x="10" y="10" width="4" height="4"/></g>
+<text x="118" y="1054" class="hs">Web Worker：AI 初篩</text>
+<text x="84" y="1084" class="s">Transformers.js + CLIP</text>
+<text x="84" y="1104" class="s">零樣本分類・q8 量化・WASM</text>
+<g transform="translate(84,1118) scale(0.75)" fill="none" stroke="#22d3ee" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="108" y="1132" class="xs" style="fill:#22d3ee">照片不離開裝置</text>
+<rect x="372" y="1020" width="284" height="136" rx="14" fill="#0f172a" fill-opacity="1" stroke="#60a5fa" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(392,1036) scale(1.0)" fill="none" stroke="#60a5fa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="426" y="1054" class="hs">localStorage：我的紀錄</text>
+<text x="392" y="1084" class="s">鑑定紀錄・初篩準不準・使用體驗回饋</text>
+<text x="392" y="1104" class="s">幫助度／易用度 1～5・可匯出 JSON</text>
+<g transform="translate(392,1118) scale(0.75)" fill="none" stroke="#60a5fa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="416" y="1132" class="xs" style="fill:#60a5fa">只存在這台裝置</text>
+<path d="M190,990 V1016" class="flow" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#ac)"/>
+<path d="M230,1016 V994" class="flow" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#ac)"/>
+<path d="M514,990 V1016" class="flow" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#a)"/>
+<rect x="740" y="850" width="380" height="330" rx="14" fill="#1e293b" fill-opacity="0.4" stroke="#94a3b8" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(760,866) scale(0.9166666666666666)" fill="none" stroke="#cbd5e1" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text x="792" y="883" class="zone" style="fill:#cbd5e1">Vercel 雲端</text>
+<rect x="764" y="906" width="332" height="84" rx="14" fill="#0f172a" fill-opacity="1" stroke="#475569" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(784,924) scale(1.0)" fill="none" stroke="#e2e8f0" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g>
+<text x="820" y="942" class="hs">靜態網站託管</text>
+<text x="820" y="966" class="s">App 頁面・專題說明頁・範例照片</text>
+<rect x="764" y="1020" width="332" height="76" rx="14" fill="#0f172a" fill-opacity="1" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(784,1034) scale(0.9166666666666666)" fill="none" stroke="#a78bfa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text x="816" y="1050" class="hs">/api/diagnose</text>
+<text x="816" y="1074" class="s">組提示詞・解析五維 JSON</text>
+<rect x="1180" y="850" width="380" height="330" rx="14" fill="#422006" fill-opacity="0.35" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(1200,866) scale(0.9166666666666666)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></g>
+<text x="1232" y="883" class="zone" style="fill:#fbbf24">Hugging Face 推論</text>
+<rect x="1204" y="906" width="332" height="258" rx="14" fill="#0f172a" fill-opacity="1" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="1250" cy="954" r="26" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5"/>
+<circle cx="1250" cy="954" r="26" fill="none" stroke="#fbbf24" stroke-width="1.5"><animate attributeName="r" values="26;36" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(1235.7,939.7) scale(1.1916666666666667)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/></g>
+<text x="1290" y="948" class="h">Gemma 3 12B</text>
+<text x="1290" y="970" class="s">多模態：看照片＋讀情境</text>
+<g transform="translate(1228,1004) scale(0.6666666666666666)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></g>
+<text x="1252" y="1017" class="b">病徵判讀</text>
+<g transform="translate(1228,1032) scale(0.6666666666666666)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></g>
+<text x="1252" y="1045" class="b">五維雷達分數</text>
+<g transform="translate(1228,1060) scale(0.6666666666666666)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></g>
+<text x="1252" y="1073" class="b">根因推演</text>
+<g transform="translate(1228,1088) scale(0.6666666666666666)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></g>
+<text x="1252" y="1101" class="b">修繕處方與預算</text>
+<text x="1228" y="1146" class="xs">需設定 HF_TOKEN（未設定時回傳範例報告）</text>
+<path d="M656,948 H700 V1050 H758" class="flow" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#a)"/>
+<text x="706" y="1000" class="hs">①</text>
+<path d="M1096,1046 H1198" class="flow" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#ay)"/>
+<text x="1147" y="1038" class="xs" text-anchor="middle" style="fill:#fbbf24">② 推論</text>
+<path d="M1198,1078 H1102" class="flow" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#ay)"/>
+<text x="1147" y="1096" class="xs" text-anchor="middle" style="fill:#fbbf24">③ JSON</text>
+<path d="M758,1080 H716 V970 H662" class="flow" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#a)"/>
+<text x="722" y="1100" class="xs">④ 報告</text>
+<path d="M764,948 H662" class="flow" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+<circle r="5" fill="#e2e8f0" filter="url(#glow)"><animateMotion dur="2.5s" begin="0s" repeatCount="indefinite" path="M656,948 H700 V1050 H758"/></circle>
+<circle r="5" fill="#fbbf24" filter="url(#glow)"><animateMotion dur="1.2s" begin="0.8s" repeatCount="indefinite" path="M1096,1046 H1198"/></circle>
+<circle r="5" fill="#fbbf24" filter="url(#glow)"><animateMotion dur="1.2s" begin="1.6s" repeatCount="indefinite" path="M1198,1078 H1102"/></circle>
+<circle r="5" fill="#e2e8f0" filter="url(#glow)"><animateMotion dur="2.5s" begin="1.2s" repeatCount="indefinite" path="M758,1080 H716 V970 H662"/></circle>
+<circle r="5" fill="#22d3ee" filter="url(#glow)"><animateMotion dur="1s" begin="0s" repeatCount="indefinite" path="M190,990 V1016"/></circle>
+<circle r="5" fill="#94a3b8" filter="url(#glow)"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite" path="M764,948 H662"/></circle>
+<rect x="40" y="1204" width="1520" height="70" rx="14" fill="#1c1917" fill-opacity="0.5" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g transform="translate(60,1227) scale(1.0)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g>
+<text x="96" y="1246" class="hs" style="fill:#fbbf24">首次使用時下載，之後由瀏覽器快取：</text>
+<text x="400" y="1246" class="b">Hugging Face Hub — CLIP 模型檔（約 150MB）　｜　jsDelivr — ONNX Runtime WASM 執行環境</text>
+<path d="M206,1204 V1156" class="flow" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#ay)"/>
+<circle r="5" fill="#fbbf24" filter="url(#glow)"><animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M206,1204 V1156"/></circle>
+</g>
+<g class="fade" style="animation-delay:1.05s">
+<rect x="40" y="1296" width="6" height="50" rx="3" fill="#f472b6"/>
+<text x="60" y="1310" class="num" style="fill:#f472b6">04  THEORY</text>
+<text x="60" y="1342" class="sec">理論基礎</text>
+<text x="180" y="1342" class="s">每個設計都有學理依據</text>
+<rect x="40" y="1360" width="1520" height="58" rx="14" fill="#500724" fill-opacity="0.35" stroke="#f472b6" stroke-opacity="0.75" stroke-width="1.5"/>
+<text x="800" y="1396" class="h" text-anchor="middle"><tspan style="fill:#f9a8d4">資訊不對稱</tspan><tspan class="blink" style="fill:#94a3b8">　➜　</tspan><tspan style="fill:#e2e8f0">多模態 AI 把照片轉成看得懂的風險資訊</tspan><tspan class="blink" style="fill:#94a3b8">　➜　</tspan><tspan style="fill:#fbbf24">AI 有誤差</tspan><tspan class="blink" style="fill:#94a3b8">　➜　</tspan><tspan style="fill:#6ee7b7">人機協作：AI 輔助、師傅確認</tspan></text>
+<rect x="40" y="1436" width="496" height="100" rx="14" fill="#0f172a" fill-opacity="1" stroke="#f472b6" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="80" cy="1486" r="24" fill="#f472b6" fill-opacity="0.14" stroke="#f472b6" stroke-width="1.5"/>
+<circle cx="80" cy="1486" r="24" fill="none" stroke="#f472b6" stroke-width="1.5"><animate attributeName="r" values="24;34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(66.8,1472.8) scale(1.1)" fill="none" stroke="#f472b6" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M6 8l-3 6h6zM18 8l-3 6h6z"/></g>
+<text x="118" y="1474" class="hs">資訊不對稱</text>
+<text x="518" y="1474" class="xs" text-anchor="end" style="fill:#f472b6">Akerlof, 1970</text>
+<text x="118" y="1508" class="b">→ 報告給出水源、工序、預算級距</text>
+<rect x="552" y="1436" width="496" height="100" rx="14" fill="#0f172a" fill-opacity="1" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="592" cy="1486" r="24" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="1.5"/>
+<circle cx="592" cy="1486" r="24" fill="none" stroke="#34d399" stroke-width="1.5"><animate attributeName="r" values="24;34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(578.8,1472.8) scale(1.1)" fill="none" stroke="#34d399" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></g>
+<text x="630" y="1474" class="hs">潮濕與黴菌的健康風險</text>
+<text x="1030" y="1474" class="xs" text-anchor="end" style="fill:#34d399">WHO, 2009</text>
+<text x="630" y="1508" class="b">→ 雷達納入「黴菌致敏危害」</text>
+<rect x="1064" y="1436" width="496" height="100" rx="14" fill="#0f172a" fill-opacity="1" stroke="#60a5fa" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="1104" cy="1486" r="24" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-width="1.5"/>
+<circle cx="1104" cy="1486" r="24" fill="none" stroke="#60a5fa" stroke-width="1.5"><animate attributeName="r" values="24;34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(1090.8,1472.8) scale(1.1)" fill="none" stroke="#60a5fa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>
+<text x="1142" y="1474" class="hs">深度學習影像缺陷辨識</text>
+<text x="1542" y="1474" class="xs" text-anchor="end" style="fill:#60a5fa">Cha 2017；Kung 2021</text>
+<text x="1142" y="1508" class="b">→ 以照片為主要輸入做初判</text>
+<rect x="40" y="1548" width="496" height="100" rx="14" fill="#0f172a" fill-opacity="1" stroke="#22d3ee" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="80" cy="1598" r="24" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="1.5"/>
+<circle cx="80" cy="1598" r="24" fill="none" stroke="#22d3ee" stroke-width="1.5"><animate attributeName="r" values="24;34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(66.8,1584.8) scale(1.1)" fill="none" stroke="#22d3ee" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><rect x="10" y="10" width="4" height="4"/></g>
+<text x="118" y="1586" class="hs">零樣本學習 CLIP</text>
+<text x="518" y="1586" class="xs" text-anchor="end" style="fill:#22d3ee">Radford et al., 2021</text>
+<text x="118" y="1620" class="b">→ 6 段病徵描述直接分類、免訓練</text>
+<rect x="552" y="1548" width="496" height="100" rx="14" fill="#0f172a" fill-opacity="1" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="592" cy="1598" r="24" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-width="1.5"/>
+<circle cx="592" cy="1598" r="24" fill="none" stroke="#a78bfa" stroke-width="1.5"><animate attributeName="r" values="24;34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(578.8,1584.8) scale(1.1)" fill="none" stroke="#a78bfa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="630" y="1586" class="hs">多模態大模型的能力與限制</text>
+<text x="1030" y="1586" class="xs" text-anchor="end" style="fill:#a78bfa">GPT-4V 評測, 2024</text>
+<text x="630" y="1620" class="b">→ 照片＋情境一起分析、只作初判</text>
+<rect x="1064" y="1548" width="496" height="100" rx="14" fill="#0f172a" fill-opacity="1" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.5"/>
+<circle cx="1104" cy="1598" r="24" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5"/>
+<circle cx="1104" cy="1598" r="24" fill="none" stroke="#fbbf24" stroke-width="1.5"><animate attributeName="r" values="24;34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<g transform="translate(1090.8,1584.8) scale(1.1)" fill="none" stroke="#fbbf24" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c3 0 5.5 2.4 5.5 5.8"/></g>
+<text x="1142" y="1586" class="hs">人機協作 Human-in-the-loop</text>
+<text x="1542" y="1586" class="xs" text-anchor="end" style="fill:#fbbf24">HITL</text>
+<text x="1142" y="1620" class="b">→ 標示「AI 輔助判讀，僅供參考」</text>
+</g>
+<g class="fade" style="animation-delay:1.40s">
+<rect x="40" y="1676" width="6" height="50" rx="3" fill="#34d399"/>
+<text x="60" y="1690" class="num" style="fill:#34d399">05  DATA</text>
+<text x="60" y="1722" class="sec">資料累積與成效</text>
+<text x="255" y="1722" class="s">使用者回饋讓初篩越用越準</text>
+<rect x="40" y="1732" width="330" height="56" rx="14" fill="#0f172a" fill-opacity="1" stroke="#60a5fa" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(56,1748) scale(1.0)" fill="none" stroke="#60a5fa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="92" y="1766" class="hs">① 本機鑑定紀錄</text>
+<text x="354" y="1766" class="xs" text-anchor="end" style="fill:#60a5fa">已實作</text>
+<path d="M374,1760 H400" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="404" y="1732" width="330" height="56" rx="14" fill="#0f172a" fill-opacity="1" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5"/>
+<g transform="translate(420,1748) scale(1.0)" fill="none" stroke="#34d399" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></g>
+<text x="456" y="1766" class="hs">② 回饋：判斷準不準＋使用體驗</text>
+<text x="718" y="1766" class="xs" text-anchor="end" style="fill:#34d399">已實作</text>
+<path d="M738,1760 H764" class="flow" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="768" y="1732" width="330" height="56" rx="14" fill="#0f172a" fill-opacity="1" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g transform="translate(784,1748) scale(1.0)" fill="none" stroke="#a78bfa" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6"/><path d="M14.5 5.5L12 3"/></g>
+<text x="820" y="1766" class="hs">③ 匿名資料集 → 微調模型</text>
+<text x="1082" y="1766" class="xs blink" text-anchor="end" style="fill:#a78bfa">規劃中</text>
+<text x="1118" y="1728" class="xs">成效指標</text>
+<rect x="1118" y="1747" width="87" height="26" rx="13" fill="#22d3ee" fill-opacity="0.15" stroke="#22d3ee" stroke-opacity="0.6"/>
+<text x="1161.5" y="1764.5" class="chip" text-anchor="middle" style="fill:#22d3ee">初篩正確率</text>
+<rect x="1213" y="1747" width="100" height="26" rx="13" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.6"/>
+<text x="1263.0" y="1764.5" class="chip" text-anchor="middle" style="fill:#34d399">回饋準確比例</text>
+<rect x="1321" y="1747" width="100" height="26" rx="13" fill="#f472b6" fill-opacity="0.15" stroke="#f472b6" stroke-opacity="0.6"/>
+<text x="1371.0" y="1764.5" class="chip" text-anchor="middle" style="fill:#f472b6">報告幫助程度</text>
+<rect x="1429" y="1747" width="61" height="26" rx="13" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-opacity="0.6"/>
+<text x="1459.5" y="1764.5" class="chip" text-anchor="middle" style="fill:#fbbf24">SUS</text>
+</g>
+<rect x="0" y="0" width="160" height="1830" fill="url(#sh)" class="shine" opacity=".5"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiYTU1YjVhZi1lODFmLTRlZWItOWExOC0wZGE4YjQ4ZTRiOTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDJgyfZJd4XFmm6ryfdvZwcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmOTQ3YjY4NC1hODczLTQwYzktYTEyNy05MmZiMGY1ZjEwOTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNofuuZIqNNH/yPfUQ8stI6UQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLHU4HnEo7vH2hz2iQf9JnytSc3MbIEDr8NVI/ziDe1ikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHnfgtHbQR8+Yk8ivJtPioMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII1JAfojNpzjhFoM3M++pd1C7LSt95hxxZLxTxBfnWE4ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GaKSZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJhNTViNWFmLWU4MWYtNGVlYi05YTE4LTBkYThiNDhlNGI5My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFlMTYwYWU4LWQ4YWUtNDFhMi1iNDg0LWRiYzUxOGZkODNiMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAsdTgecSju8faHPaJB/0mfK1JzcxsgQOvw1Uj/OIN7WKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQxWuGOxEvt2Pc6zA72egQ3lLXfO3MiYVuRpEs/MWBMaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggSSY1vHXPJuJ7uRGLiU+Xu9m2PQw48TJbjs7Voj4i4bF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMgVocxh0N1wvPqdKSS7ON5nxP8K0skInqvRQregiutBtzOL4wjPgFqF3DppIFNBcIcagL8xwC390Bzt7phFiKs=</c2pa:manifest></metadata></svg>

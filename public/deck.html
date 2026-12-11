@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaCure AI 結構健檢師｜專題簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#0b1120; --card:#0f172a; --line:#1e293b; --text:#e2e8f0; --sub:#94a3b8; --dim:#64748b;
+  --cyan:#22d3ee; --violet:#a78bfa; --amber:#fbbf24; --green:#34d399; --pink:#f472b6; --blue:#60a5fa; --orange:#fb923c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05080f;color:var(--text);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{position:relative;width:1600px;height:900px;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;border-radius:18px;overflow:hidden;padding:60px 80px 56px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
+  background:radial-gradient(ellipse at 10% 0%,rgba(14,116,144,.35),transparent 55%),radial-gradient(ellipse at 95% 90%,rgba(109,40,217,.28),transparent 55%),
+  linear-gradient(var(--bg),var(--bg));}
+.slide::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.35;pointer-events:none}
+.slide>*{position:relative}
+.slide{display:flex;flex-direction:column;justify-content:center}
+.slide.active{opacity:1;visibility:visible}
+.kicker{font-size:15px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:64px;font-weight:900;line-height:1.15;background:linear-gradient(90deg,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:48px;font-weight:900;line-height:1.25;margin-top:6px}
+h3{font-size:26px;font-weight:700}
+p,li{font-size:23px;line-height:1.7;color:#cbd5e1}
+.sub{color:var(--sub)}
+.small{font-size:20px}
+.xs{font-size:16px;color:var(--sub)}
+.card{background:rgba(15,23,42,.88);border:1.5px solid rgba(148,163,184,.35);border-radius:16px;padding:26px 28px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.04)}
+.cite{font-size:14px;font-weight:700}
+.big{font-size:56px;font-weight:900;line-height:1}
+.foot{position:absolute;left:80px;right:300px;bottom:26px;display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.c-cyan{color:var(--cyan)}.c-violet{color:var(--violet)}.c-amber{color:var(--amber)}.c-green{color:var(--green)}.c-pink{color:var(--pink)}.c-blue{color:var(--blue)}.c-orange{color:var(--orange)}
+.b-cyan{border-color:rgba(34,211,238,.6)}.b-violet{border-color:rgba(167,139,250,.6)}.b-amber{border-color:rgba(251,191,36,.6)}.b-green{border-color:rgba(52,211,153,.6)}.b-pink{border-color:rgba(244,114,182,.6)}.b-blue{border-color:rgba(96,165,250,.6)}.b-orange{border-color:rgba(251,146,60,.6)}
+.formula{font-family:'Cambria Math','Times New Roman',serif;font-size:26px;color:#f1f5f9;text-align:center;padding:14px 0}
+table{border-collapse:collapse;width:100%}
+td,th{font-size:19px;padding:10px 12px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:top;color:#cbd5e1}
+th{color:var(--sub);font-weight:700;font-size:15px}
+img.shot{border-radius:12px;border:1.5px solid rgba(148,163,184,.4);display:block;max-width:100%}
+/* entrance animation, replays when slide becomes active */
+.slide .rise{opacity:0;transform:translateY(22px)}
+.slide.active .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.active .d1{animation-delay:.15s}.slide.active .d2{animation-delay:.3s}.slide.active .d3{animation-delay:.45s}.slide.active .d4{animation-delay:.6s}.slide.active .d5{animation-delay:.75s}.slide.active .d6{animation-delay:.9s}
+@keyframes rise{to{opacity:1;transform:none}}
+/* svg animation helpers */
+.flow{stroke-dasharray:8 7;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+.pulse{animation:pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
+.blink{animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.spin{animation:spin 14s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.slide.active .grow{animation:grow 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+/* chrome */
+.nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;align-items:center;z-index:10;font-size:13px;color:var(--sub)}
+.nav button{background:#111827;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.nav button:hover{border-color:var(--cyan)}
+.progress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s;z-index:10}
+.back{position:fixed;top:12px;left:16px;z-index:10;font-size:13px;color:var(--sub);text-decoration:none;background:#111827;border:1px solid #334155;border-radius:8px;padding:6px 12px}
+.back:hover{color:#fff;border-color:var(--cyan)}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;background:#0b1120}
+  .stage{position:static;display:block}
+  .deck{transform:none!important;width:1600px;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;height:900px;display:flex;page-break-after:always;border-radius:0}
+  .slide .rise{opacity:1;transform:none}
+  .grow{transform:none}
+  .nav,.progress,.back{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<a class="back" href="/about.html">← 專題說明</a>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 cover -->
+<section class="slide" data-title="封面">
+  <div style="display:flex;height:100%;align-items:center;gap:60px">
+    <div style="flex:1">
+      <p class="kicker c-cyan rise">生成式 AI 課程｜個人專題</p>
+      <h1 class="rise d1" style="margin-top:18px">AquaCure AI<br>結構健檢師</h1>
+      <p class="rise d2" style="font-size:30px;font-weight:700;color:#f1f5f9;margin-top:26px">讓屋主看得懂牆上的警訊</p>
+      <p class="rise d3 sub" style="margin-top:14px;max-width:760px">以零樣本視覺模型與多模態大型模型，輔助老屋壁癌與滲漏水的初步判讀，並以人機協作縮小屋主與師傅之間的資訊落差。</p>
+      <div class="rise d4" style="margin-top:34px;display:flex;gap:10px;flex-wrap:wrap">
+        <span class="tag c-cyan">資訊不對稱</span><span class="tag c-violet">零樣本學習 CLIP</span><span class="tag c-amber">多模態大型模型</span><span class="tag c-green">人機協作</span>
+      </div>
+      <p class="rise d5" style="margin-top:44px;font-size:20px;color:#f1f5f9">蔡佩儒</p>
+    </div>
+    <svg class="rise d2" width="460" height="460" viewBox="0 0 460 460" aria-hidden="true">
+      <defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="230" cy="230" r="220" fill="url(#cg)"/>
+      <circle cx="230" cy="230" r="190" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 14" class="spin"/>
+      <circle cx="230" cy="230" r="150" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="2 10" class="spin" style="animation-direction:reverse;animation-duration:20s"/>
+      <path d="M230 120 C230 120 300 205 300 255 a70 70 0 0 1 -140 0 C160 205 230 120 230 120z" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="4" class="pulse"/>
+      <path d="M205 262 a28 28 0 0 0 28 28" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
+      <circle r="6" fill="#fbbf24"><animateMotion dur="6s" repeatCount="indefinite" path="M230,40 a190,190 0 1,1 -0.1,0"/></circle>
+      <circle r="5" fill="#a78bfa"><animateMotion dur="9s" repeatCount="indefinite" path="M230,80 a150,150 0 1,0 0.1,0"/></circle>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 problem -->
+<section class="slide" data-title="問題與動機">
+  <p class="kicker c-orange rise">01　問題與研究動機</p>
+  <h2 class="rise d1">老屋越來越多，屋主卻看不懂牆上的警訊</h2>
+  <div class="grid g3 rise d2" style="margin-top:34px">
+    <div class="card b-orange">
+      <p class="xs">全國 30 年以上住宅占比（2026 Q3）</p>
+      <p class="big c-orange" style="margin:14px 0 10px"><span class="count" data-to="61.36">0</span>%</p>
+      <p class="small">壁癌、水漬、黴斑是老屋最常見的困擾。</p>
+    </div>
+    <div class="card b-amber">
+      <h3 class="c-amber">病徵外觀相近</h3>
+      <p class="small" style="margin-top:10px">白華、水漬、黴斑、漆面起泡、裂縫看起來很像，一般人難以判斷嚴重程度與是否需要立即處理。</p>
+    </div>
+    <div class="card b-pink">
+      <h3 class="c-pink">屋主與師傅的資訊落差</h3>
+      <p class="small" style="margin-top:10px">不知道水從哪來、要做哪些工序、大概要花多少錢，就無法判斷報價是否合理。</p>
+    </div>
+  </div>
+  <div class="card rise d3" style="margin-top:26px;display:flex;gap:28px;align-items:center;border-color:rgba(34,211,238,.5)">
+    <div style="flex:1">
+      <p class="kicker c-cyan" style="font-size:13px">研究問題</p>
+      <p style="font-size:24px;color:#f1f5f9;font-weight:700;margin-top:6px">能否以生成式 AI，把「一張牆面照片＋屋況描述」轉成屋主看得懂、可據以行動的風險資訊？</p>
+      <p class="small sub" style="margin-top:10px">並在 AI 有誤差的前提下，設計出安全、可信賴的使用方式。</p>
+    </div>
+    <svg width="300" height="130" viewBox="0 0 300 130" aria-hidden="true">
+      <rect x="6" y="30" width="96" height="70" rx="12" fill="none" stroke="#fb923c" stroke-width="2"/><text x="54" y="72" text-anchor="middle" fill="#fdba74" font-size="17" font-weight="700">屋主</text>
+      <rect x="198" y="30" width="96" height="70" rx="12" fill="none" stroke="#f472b6" stroke-width="2"/><text x="246" y="72" text-anchor="middle" fill="#f9a8d4" font-size="17" font-weight="700">師傅</text>
+      <path d="M106 65 H194" stroke="#475569" stroke-width="2" class="flow"/>
+      <text x="150" y="52" text-anchor="middle" fill="#94a3b8" font-size="13" class="blink">資訊落差</text>
+      <circle r="5" fill="#22d3ee"><animateMotion dur="2.2s" repeatCount="indefinite" path="M194,65 H106"/></circle>
+    </svg>
+  </div>
+  <div class="foot"><span>資料：內政部住宅屋齡統計（自由財經，2026）</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 theory map -->
+<section class="slide" data-title="理論架構">
+  <p class="kicker c-pink rise">02　理論架構總覽</p>
+  <h2 class="rise d1">一條理論主線，串起每一個設計決策</h2>
+  <svg class="rise d2" viewBox="0 0 1440 330" width="1440" height="330" style="margin-top:22px" aria-label="理論主線">
+    <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#94a3b8"/></marker></defs>
+    <g font-family="inherit">
+      <!-- nodes -->
+      <g><rect x="0" y="40" width="300" height="130" rx="18" fill="#1f0a17" stroke="#f472b6" stroke-width="2"/>
+        <text x="150" y="92" text-anchor="middle" fill="#f9a8d4" font-size="26" font-weight="900">資訊不對稱</text>
+        <text x="150" y="126" text-anchor="middle" fill="#94a3b8" font-size="16">Akerlof, 1970</text>
+        <text x="150" y="152" text-anchor="middle" fill="#cbd5e1" font-size="15">問題的本質</text></g>
+      <g><rect x="380" y="40" width="300" height="130" rx="18" fill="#082f3a" stroke="#22d3ee" stroke-width="2"/>
+        <text x="530" y="92" text-anchor="middle" fill="#67e8f9" font-size="26" font-weight="900">AI 視覺轉譯</text>
+        <text x="530" y="126" text-anchor="middle" fill="#94a3b8" font-size="16">CNN 缺陷辨識・CLIP・VLM</text>
+        <text x="530" y="152" text-anchor="middle" fill="#cbd5e1" font-size="15">把照片變成資訊</text></g>
+      <g><rect x="760" y="40" width="300" height="130" rx="18" fill="#2a1d05" stroke="#fbbf24" stroke-width="2"/>
+        <text x="910" y="92" text-anchor="middle" fill="#fcd34d" font-size="26" font-weight="900">風險評估框架</text>
+        <text x="910" y="126" text-anchor="middle" fill="#94a3b8" font-size="16">建築病理・WHO 2009</text>
+        <text x="910" y="152" text-anchor="middle" fill="#cbd5e1" font-size="15">資訊要評估什麼</text></g>
+      <g><rect x="1140" y="40" width="300" height="130" rx="18" fill="#052e22" stroke="#34d399" stroke-width="2"/>
+        <text x="1290" y="92" text-anchor="middle" fill="#6ee7b7" font-size="26" font-weight="900">人機協作</text>
+        <text x="1290" y="126" text-anchor="middle" fill="#94a3b8" font-size="16">Human-in-the-loop・SUS</text>
+        <text x="1290" y="152" text-anchor="middle" fill="#cbd5e1" font-size="15">AI 有誤差時怎麼用</text></g>
+      <path d="M304 105 H374" stroke="#94a3b8" stroke-width="2.5" class="flow" marker-end="url(#m3)"/>
+      <path d="M684 105 H754" stroke="#94a3b8" stroke-width="2.5" class="flow" marker-end="url(#m3)"/>
+      <path d="M1064 105 H1134" stroke="#94a3b8" stroke-width="2.5" class="flow" marker-end="url(#m3)"/>
+      <circle r="6" fill="#fff"><animateMotion dur="4s" repeatCount="indefinite" path="M150,105 H1290"/></circle>
+      <!-- design layer -->
+      <text x="0" y="222" fill="#64748b" font-size="14" font-weight="700" letter-spacing="2">對應的設計</text>
+      <g font-size="16" fill="#e2e8f0">
+        <rect x="0" y="236" width="300" height="80" rx="12" fill="rgba(15,23,42,.9)" stroke="#334155"/>
+        <text x="20" y="268">報告揭露：水從哪來、工序、</text><text x="20" y="294">預算級距 → 能和師傅比價</text>
+        <rect x="380" y="236" width="300" height="80" rx="12" fill="rgba(15,23,42,.9)" stroke="#334155"/>
+        <text x="400" y="268">兩段式 AI：本機零樣本初篩</text><text x="400" y="294">＋雲端多模態推理</text>
+        <rect x="760" y="236" width="300" height="80" rx="12" fill="rgba(15,23,42,.9)" stroke="#334155"/>
+        <text x="780" y="268">五維風險雷達與三階段</text><text x="780" y="294">修繕處方</text>
+        <rect x="1140" y="236" width="300" height="80" rx="12" fill="rgba(15,23,42,.9)" stroke="#334155"/>
+        <text x="1160" y="268">白話屋主重點、標示僅供參考、</text><text x="1160" y="294">使用者回饋與紀錄</text>
+      </g>
+      <g stroke="#334155" stroke-width="2" stroke-dasharray="4 5">
+        <path d="M150 172 V234"/><path d="M530 172 V234"/><path d="M910 172 V234"/><path d="M1290 172 V234"/>
+      </g>
+    </g>
+  </svg>
+  <p class="rise d4 sub" style="margin-top:22px">不是功能的堆疊：每一個模組，都是為了回答「屋主缺什麼資訊」與「AI 不可靠時如何安全使用」。</p>
+  <div class="foot"><span>AquaCure AI 結構健檢師</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 theory: vision -->
+<section class="slide" data-title="理論一：影像理解">
+  <p class="kicker c-cyan rise">03　理論一｜電腦視覺：從監督式辨識到零樣本學習</p>
+  <h2 class="rise d1">不需要先蒐集上萬張標註照片，也能從第一天開始判讀</h2>
+  <div class="grid g2 rise d2" style="margin-top:28px;grid-template-columns:1fr 1.15fr">
+    <div class="grid" style="gap:18px">
+      <div class="card b-blue">
+        <h3 class="c-blue">監督式深度學習：可行但門檻高</h3>
+        <p class="small" style="margin-top:8px">卷積神經網路能從照片辨識混凝土裂縫（Cha et al., 2017），也已用於無人機拍攝的外牆缺陷與壁癌檢測（Kung et al., 2021）。</p>
+        <p class="small c-amber" style="margin-top:8px">限制：需要大量人工標註的訓練資料，個人專題難以取得。</p>
+      </div>
+      <div class="card b-cyan">
+        <h3 class="c-cyan">CLIP：對比式圖文預訓練</h3>
+        <p class="small" style="margin-top:8px">以約 4 億組「圖片－文字」配對訓練，把圖片與文字映射到同一個向量空間（Radford et al., 2021）。分類時只要寫出類別的文字描述，比較相似度即可，<b style="color:#f1f5f9">不需重新訓練</b>。</p>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(34,211,238,.4)">
+      <p class="xs">零樣本分類：照片向量 f(x) 與 6 段病徵描述向量 g(tᵢ) 的相似度</p>
+      <div class="formula">p(y = i | x) = exp(cos(f(x), g(tᵢ)) / τ) ∕ Σⱼ exp(cos(f(x), g(tⱼ)) / τ)</div>
+      <svg viewBox="0 0 640 290" width="100%" aria-label="六類病徵機率示意">
+        <g font-size="15" fill="#cbd5e1">
+          <text x="0" y="24">壁癌白華粉化</text><text x="0" y="68">滲水水漬黃斑</text><text x="0" y="112">黑色黴斑</text>
+          <text x="0" y="156">漆面起泡剝落</text><text x="0" y="200">牆面裂縫</text><text x="0" y="244">正常牆面</text>
+        </g>
+        <g>
+          <rect x="130" y="8" width="480" height="22" rx="6" fill="#1e293b"/><rect class="grow" x="130" y="8" width="105" height="22" rx="6" fill="#22d3ee" style="animation-delay:.4s"/>
+          <rect x="130" y="52" width="480" height="22" rx="6" fill="#1e293b"/><rect class="grow" x="130" y="52" width="235" height="22" rx="6" fill="#fbbf24" style="animation-delay:.55s"/>
+          <rect x="130" y="96" width="480" height="22" rx="6" fill="#1e293b"/><rect class="grow" x="130" y="96" width="62" height="22" rx="6" fill="#22d3ee" style="animation-delay:.7s"/>
+          <rect x="130" y="140" width="480" height="22" rx="6" fill="#1e293b"/><rect class="grow" x="130" y="140" width="48" height="22" rx="6" fill="#22d3ee" style="animation-delay:.85s"/>
+          <rect x="130" y="184" width="480" height="22" rx="6" fill="#1e293b"/><rect class="grow" x="130" y="184" width="20" height="22" rx="6" fill="#22d3ee" style="animation-delay:1s"/>
+          <rect x="130" y="228" width="480" height="22" rx="6" fill="#1e293b"/><rect class="grow" x="130" y="228" width="10" height="22" rx="6" fill="#22d3ee" style="animation-delay:1.15s"/>
+        </g>
+        <text x="372" y="69" fill="#0b1120" font-size="14" font-weight="900">49%</text>
+        <text x="0" y="284" fill="#64748b" font-size="13">範例案例實測：最高為「滲水水漬黃斑」49.0%，於瀏覽器本機約 10 秒完成</text>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>實作：Transformers.js 在 Web Worker 執行 Xenova/clip-vit-base-patch32（q8 量化）</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 theory: multimodal -->
+<section class="slide" data-title="理論二：多模態推理">
+  <p class="kicker c-violet rise">04　理論二｜多模態大型模型的能力與限制</p>
+  <h2 class="rise d1">讓兩種模型各做擅長的事：兩段式推理</h2>
+  <div class="grid g2 rise d2" style="margin-top:26px">
+    <div class="card b-violet">
+      <h3 class="c-violet">文獻告訴我們</h3>
+      <ul style="margin:10px 0 0 22px">
+        <li class="small">視覺語言模型擅長<b style="color:#f1f5f9">描述畫面、結合文字情境推理</b>。</li>
+        <li class="small">但<b style="color:#f1f5f9">空間推理較弱</b>，物件定位與計數表現不佳（Zhang &amp; Wang, 2024）。</li>
+        <li class="small">照片看不到的資訊（屋齡、下雨或洗澡後才出現）必須由文字補足，這正是「多模態融合」的價值。</li>
+      </ul>
+    </div>
+    <div class="card b-green">
+      <h3 class="c-green">因此本專案的設計</h3>
+      <ul style="margin:10px 0 0 22px">
+        <li class="small"><b style="color:#f1f5f9">串接式（cascade）推理</b>：先用 CLIP 快速初篩，結果當作先驗資訊交給 Gemma 3 12B。</li>
+        <li class="small"><b style="color:#f1f5f9">結構化輸出</b>：以固定 JSON 欄位約束模型，降低自由生成的幻覺。</li>
+        <li class="small"><b style="color:#f1f5f9">結果只作初判</b>：介面標示「AI 輔助判讀，僅供參考」。</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="rise d3" viewBox="0 0 1440 200" width="1440" height="200" style="margin-top:22px" aria-label="兩段式推理流程">
+    <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#94a3b8"/></marker></defs>
+    <g font-size="17" font-weight="700">
+      <rect x="0" y="40" width="230" height="110" rx="16" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+      <text x="115" y="88" text-anchor="middle" fill="#93c5fd">照片</text><text x="115" y="118" text-anchor="middle" fill="#cbd5e1" font-weight="400" font-size="15">縮圖 1280px</text>
+      <rect x="0" y="0" width="230" height="30" rx="8" fill="none"/>
+      <rect x="300" y="40" width="300" height="110" rx="16" fill="#082f3a" stroke="#22d3ee" stroke-width="2"/>
+      <text x="450" y="80" text-anchor="middle" fill="#67e8f9">① 本機零樣本初篩</text>
+      <text x="450" y="108" text-anchor="middle" fill="#cbd5e1" font-weight="400" font-size="15">CLIP・瀏覽器內・照片不上傳</text>
+      <text x="450" y="132" text-anchor="middle" fill="#94a3b8" font-weight="400" font-size="14">快、免費、保護隱私</text>
+      <rect x="300" y="160" width="300" height="38" rx="10" fill="#0f172a" stroke="#475569"/>
+      <text x="450" y="185" text-anchor="middle" fill="#cbd5e1" font-weight="400" font-size="15">＋屋齡、位置、屋況情境</text>
+      <rect x="670" y="40" width="340" height="110" rx="16" fill="#1e1442" stroke="#a78bfa" stroke-width="2"/>
+      <text x="840" y="80" text-anchor="middle" fill="#c4b5fd">② 多模態專家推理</text>
+      <text x="840" y="108" text-anchor="middle" fill="#cbd5e1" font-weight="400" font-size="15">Gemma 3 12B：看照片＋讀情境</text>
+      <text x="840" y="132" text-anchor="middle" fill="#94a3b8" font-weight="400" font-size="14">以初篩結果為先驗</text>
+      <rect x="1080" y="40" width="360" height="110" rx="16" fill="#2a1d05" stroke="#fbbf24" stroke-width="2"/>
+      <text x="1260" y="80" text-anchor="middle" fill="#fcd34d">③ 結構化 JSON 報告</text>
+      <text x="1260" y="108" text-anchor="middle" fill="#cbd5e1" font-weight="400" font-size="15">病徵・五維分數・根因・處方</text>
+      <text x="1260" y="132" text-anchor="middle" fill="#94a3b8" font-weight="400" font-size="14">轉成屋主看得懂的重點</text>
+    </g>
+    <path d="M234 95 H294" stroke="#94a3b8" stroke-width="2.5" class="flow" marker-end="url(#m5)"/>
+    <path d="M604 95 H664" stroke="#94a3b8" stroke-width="2.5" class="flow" marker-end="url(#m5)"/>
+    <path d="M604 179 H640 V120 H664" stroke="#475569" stroke-width="2" class="flow" fill="none"/>
+    <path d="M1014 95 H1074" stroke="#94a3b8" stroke-width="2.5" class="flow" marker-end="url(#m5)"/>
+    <circle r="6" fill="#fff"><animateMotion dur="3.5s" repeatCount="indefinite" path="M115,95 H1260"/></circle>
+  </svg>
+  <div class="foot"><span>Gemma 3 12B 經 Hugging Face Inference 呼叫；線上版未設定金鑰時回傳範例報告</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 theory: building pathology & health -->
+<section class="slide" data-title="理論三：評估框架">
+  <p class="kicker c-amber rise">05　理論三｜建築病理與健康風險：要評估什麼</p>
+  <h2 class="rise d1">五維風險雷達，來自「水」造成損害的因果鏈</h2>
+  <div class="grid rise d2" style="grid-template-columns:1.25fr 1fr;margin-top:24px;gap:26px">
+    <svg viewBox="0 0 780 470" width="780" height="470" aria-label="水分造成損害的因果鏈">
+      <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#94a3b8"/></marker></defs>
+      <rect x="0" y="0" width="780" height="470" rx="16" fill="rgba(15,23,42,.88)" stroke="#334155"/>
+      <!-- source -->
+      <g><circle cx="110" cy="235" r="62" fill="#082f3a" stroke="#22d3ee" stroke-width="2" class="pulse"/>
+        <text x="110" y="228" text-anchor="middle" fill="#67e8f9" font-size="20" font-weight="900">水分</text>
+        <text x="110" y="254" text-anchor="middle" fill="#94a3b8" font-size="14">雨水・管線・浴室</text></g>
+      <!-- three branches -->
+      <g font-size="17" font-weight="700">
+        <rect x="280" y="40" width="210" height="86" rx="14" fill="#0f172a" stroke="#e2e8f0" stroke-opacity=".5"/>
+        <text x="385" y="76" text-anchor="middle" fill="#f1f5f9">鹽類溶解遷移</text>
+        <text x="385" y="104" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="400">表面結晶 → 白華、粉化</text>
+        <rect x="280" y="192" width="210" height="86" rx="14" fill="#0f172a" stroke="#fb923c" stroke-opacity=".7"/>
+        <text x="385" y="228" text-anchor="middle" fill="#fdba74">長期含水</text>
+        <text x="385" y="256" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="400">鋼筋鏽蝕膨脹 → 剝落</text>
+        <rect x="280" y="344" width="210" height="86" rx="14" fill="#0f172a" stroke="#34d399" stroke-opacity=".7"/>
+        <text x="385" y="380" text-anchor="middle" fill="#6ee7b7">室內潮濕</text>
+        <text x="385" y="408" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="400">黴菌孳生 → 呼吸道風險</text>
+      </g>
+      <path d="M170 210 C220 150 230 90 276 83" fill="none" stroke="#94a3b8" stroke-width="2" class="flow" marker-end="url(#m6)"/>
+      <path d="M174 235 H276" fill="none" stroke="#94a3b8" stroke-width="2" class="flow" marker-end="url(#m6)"/>
+      <path d="M170 260 C220 320 230 380 276 387" fill="none" stroke="#94a3b8" stroke-width="2" class="flow" marker-end="url(#m6)"/>
+      <circle r="5" fill="#22d3ee"><animateMotion dur="2.4s" repeatCount="indefinite" path="M170 210 C220 150 230 90 276 83"/></circle>
+      <circle r="5" fill="#22d3ee"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite" path="M174 235 H276"/></circle>
+      <circle r="5" fill="#22d3ee"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M170 260 C220 320 230 380 276 387"/></circle>
+      <!-- radar dims -->
+      <g font-size="16" font-weight="700">
+        <rect x="560" y="22" width="200" height="40" rx="20" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="660" y="48" text-anchor="middle" fill="#67e8f9">潮濕滲透度</text>
+        <rect x="560" y="80" width="200" height="40" rx="20" fill="rgba(226,232,240,.08)" stroke="#e2e8f0"/><text x="660" y="106" text-anchor="middle" fill="#f1f5f9">表面粉化度</text>
+        <rect x="560" y="215" width="200" height="40" rx="20" fill="rgba(251,146,60,.12)" stroke="#fb923c"/><text x="660" y="241" text-anchor="middle" fill="#fdba74">鋼筋受損風險</text>
+        <rect x="560" y="367" width="200" height="40" rx="20" fill="rgba(52,211,153,.12)" stroke="#34d399"/><text x="660" y="393" text-anchor="middle" fill="#6ee7b7">黴菌致敏危害</text>
+        <rect x="560" y="420" width="200" height="40" rx="20" fill="rgba(251,191,36,.14)" stroke="#fbbf24" class="blink"/><text x="660" y="446" text-anchor="middle" fill="#fcd34d">修繕急迫度（綜合）</text>
+      </g>
+      <g stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+        <path d="M494 70 H556"/><path d="M494 100 H556"/><path d="M494 235 H556"/><path d="M494 387 H556"/><path d="M180 180 C300 10 450 30 556 42"/>
+      </g>
+    </svg>
+    <div class="grid" style="gap:18px;align-content:start">
+      <div class="card b-amber">
+        <h3 class="c-amber">建築病理學</h3>
+        <p class="small" style="margin-top:8px">壁癌的根源是水：水溶解牆體中的鹽類，移到表面後結晶成白華；長期含水使鋼筋鏽蝕、體積膨脹，造成混凝土剝落。</p>
+      </div>
+      <div class="card b-green">
+        <h3 class="c-green">WHO 室內潮濕與黴菌指引（2009）</h3>
+        <p class="small" style="margin-top:8px">室內潮濕與黴菌和呼吸道症狀、過敏、氣喘有關。因此雷達納入「黴菌致敏危害」，不只看外觀，也看居住者健康。</p>
+      </div>
+      <p class="small sub">先找水源、再談修補：這也是修繕處方「止水 → 除鹽乾燥 → 表面修復」三階段的順序依據。</p>
+    </div>
+  </div>
+  <div class="foot"><span>五維分數皆為 0～100，由專家鑑定模型依照片與情境推估</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 theory: HITL -->
+<section class="slide" data-title="理論四：人機協作">
+  <p class="kicker c-green rise">06　理論四｜人機協作與可解釋性</p>
+  <h2 class="rise d1">AI 有誤差，所以 AI 負責整理資訊，人負責最後判斷</h2>
+  <div class="grid rise d2" style="grid-template-columns:1fr 1fr 1fr;margin-top:28px">
+    <div class="card b-green">
+      <h3 class="c-green">Human-in-the-loop</h3>
+      <p class="small" style="margin-top:8px">把人放進決策迴圈：AI 給出初判與理由，最後由屋主與師傅現場確認。介面明確標示「AI 輔助判讀，僅供參考」。</p>
+    </div>
+    <div class="card b-cyan">
+      <h3 class="c-cyan">可解釋的轉譯</h3>
+      <p class="small" style="margin-top:8px">「屋主重點」只回答三件事：嚴不嚴重、水最可能從哪來、大概花多少找誰修。降低認知負荷，也直接對應資訊不對稱的缺口。</p>
+    </div>
+    <div class="card b-pink">
+      <h3 class="c-pink">人的回饋讓模型進步</h3>
+      <p class="small" style="margin-top:8px">使用者回答「初篩準不準」並可更正類別，形成人工標註；這些資料未來可用來微調影像模型。</p>
+    </div>
+  </div>
+  <svg class="rise d3" viewBox="0 0 1440 250" width="1440" height="250" style="margin-top:22px" aria-label="人機協作迴圈">
+    <defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#94a3b8"/></marker></defs>
+    <path id="loop7" d="M720,30 C1000,30 1100,90 1100,125 C1100,160 1000,220 720,220 C440,220 340,160 340,125 C340,90 440,30 720,30 Z" fill="none" stroke="#334155" stroke-width="2.5" class="flow"/>
+    <circle r="7" fill="#34d399"><animateMotion dur="7s" repeatCount="indefinite" path="M720,30 C1000,30 1100,90 1100,125 C1100,160 1000,220 720,220 C440,220 340,160 340,125 C340,90 440,30 720,30 Z"/></circle>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <rect x="610" y="8" width="220" height="44" rx="22" fill="#082f3a" stroke="#22d3ee"/><text x="720" y="36" fill="#67e8f9">AI 初判與理由</text>
+      <rect x="990" y="103" width="220" height="44" rx="22" fill="#052e22" stroke="#34d399"/><text x="1100" y="131" fill="#6ee7b7">屋主理解、師傅確認</text>
+      <rect x="610" y="198" width="220" height="44" rx="22" fill="#1f0a17" stroke="#f472b6"/><text x="720" y="226" fill="#f9a8d4">回饋：準／不準／更正</text>
+      <rect x="230" y="103" width="220" height="44" rx="22" fill="#1e1442" stroke="#a78bfa"/><text x="340" y="131" fill="#c4b5fd">累積標註 → 模型更準</text>
+    </g>
+  </svg>
+  <div class="foot"><span>回饋與紀錄只存在使用者裝置（localStorage），可自行匯出</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 highlights -->
+<section class="slide" data-title="本專案的厲害之處">
+  <p class="kicker c-amber rise">07　本專案的厲害之處</p>
+  <h2 class="rise d1">四個關鍵，讓它不只是「又一個 AI 聊天工具」</h2>
+  <div class="grid g4 rise d2" style="margin-top:30px">
+    <div class="card b-cyan" style="text-align:center"><p class="big c-cyan">0</p><p class="xs" style="margin-top:8px">筆訓練資料就能上線</p></div>
+    <div class="card b-violet" style="text-align:center"><p class="big c-violet">2</p><p class="xs" style="margin-top:8px">段式 AI 推理</p></div>
+    <div class="card b-amber" style="text-align:center"><p class="big c-amber">5</p><p class="xs" style="margin-top:8px">維度風險評估</p></div>
+    <div class="card b-green" style="text-align:center"><p class="big c-green">4</p><p class="xs" style="margin-top:8px">條理論支撐設計</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card rise d3" style="border-left:5px solid var(--pink)">
+      <h3 class="c-pink">① 理論驅動，而非功能堆疊</h3>
+      <p class="small" style="margin-top:6px">從資訊不對稱出發，每個模組都能回答「它解決屋主的哪個資訊缺口」。</p>
+    </div>
+    <div class="card rise d4" style="border-left:5px solid var(--cyan)">
+      <h3 class="c-cyan">② 混合式推理：隱私、成本、能力兼顧</h3>
+      <p class="small" style="margin-top:6px">初篩在瀏覽器本機完成、照片不上傳、免金鑰；複雜推理才交給雲端多模態模型。</p>
+    </div>
+    <div class="card rise d5" style="border-left:5px solid var(--violet)">
+      <h3 class="c-violet">③ 零樣本冷啟動 → 回饋飛輪</h3>
+      <p class="small" style="margin-top:6px">用 CLIP 解決「沒有標註資料」的冷啟動問題；上線後的使用者回饋再累積成標註資料，未來可微調模型。</p>
+    </div>
+    <div class="card rise d6" style="border-left:5px solid var(--green)">
+      <h3 class="c-green">④ 以屋主為中心的安全設計</h3>
+      <p class="small" style="margin-top:6px">結構化輸出降低幻覺、白話重點降低理解門檻、明示僅供參考並導向師傅確認。</p>
+    </div>
+  </div>
+  <div class="foot"><span>AquaCure AI 結構健檢師</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 architecture -->
+<section class="slide" data-title="系統架構">
+  <p class="kicker c-violet rise">08　系統架構與資料累積</p>
+  <h2 class="rise d1">三個執行位置，資料流向清楚可追</h2>
+  <svg class="rise d2" viewBox="0 0 1440 470" width="1440" height="470" style="margin-top:18px" aria-label="系統架構">
+    <defs>
+      <marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#94a3b8"/></marker>
+      <marker id="m9y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#fbbf24"/></marker>
+    </defs>
+    <!-- zones -->
+    <rect x="0" y="0" width="620" height="360" rx="18" fill="rgba(8,51,68,.35)" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.5"/>
+    <text x="22" y="32" fill="#22d3ee" font-size="17" font-weight="800">使用者瀏覽器</text>
+    <rect x="680" y="0" width="340" height="360" rx="18" fill="rgba(30,41,59,.45)" stroke="#94a3b8" stroke-opacity=".6" stroke-width="1.5"/>
+    <text x="702" y="32" fill="#cbd5e1" font-size="17" font-weight="800">Vercel 雲端</text>
+    <rect x="1080" y="0" width="360" height="360" rx="18" fill="rgba(66,32,6,.35)" stroke="#fbbf24" stroke-opacity=".6" stroke-width="1.5"/>
+    <text x="1102" y="32" fill="#fbbf24" font-size="17" font-weight="800">Hugging Face 推論</text>
+    <g font-size="17" font-weight="700" fill="#f1f5f9">
+      <rect x="22" y="52" width="576" height="84" rx="14" fill="#0f172a" stroke="#475569"/>
+      <text x="44" y="86">React 前端</text><text x="44" y="114" font-size="15" font-weight="400" fill="#94a3b8">縮圖上傳・屋況・報告・語音播報・鑑定書・使用者回饋</text>
+      <rect x="22" y="180" width="280" height="156" rx="14" fill="#0f172a" stroke="#22d3ee"/>
+      <text x="44" y="214" fill="#67e8f9">Web Worker：AI 初篩</text>
+      <text x="44" y="244" font-size="15" font-weight="400" fill="#cbd5e1">Transformers.js＋CLIP</text>
+      <text x="44" y="268" font-size="15" font-weight="400" fill="#cbd5e1">q8 量化・WASM 執行</text>
+      <text x="44" y="314" font-size="14" fill="#22d3ee">🔒 照片不離開裝置</text>
+      <rect x="318" y="180" width="280" height="156" rx="14" fill="#0f172a" stroke="#60a5fa"/>
+      <text x="340" y="214" fill="#93c5fd">localStorage</text>
+      <text x="340" y="244" font-size="15" font-weight="400" fill="#cbd5e1">鑑定紀錄・初篩準不準</text>
+      <text x="340" y="268" font-size="15" font-weight="400" fill="#cbd5e1">使用體驗回饋・可匯出 JSON</text>
+      <text x="340" y="314" font-size="14" fill="#60a5fa">🔒 只存在這台裝置</text>
+      <rect x="702" y="52" width="296" height="84" rx="14" fill="#0f172a" stroke="#475569"/>
+      <text x="724" y="86">靜態網站託管</text><text x="724" y="114" font-size="15" font-weight="400" fill="#94a3b8">App・專題說明・簡報</text>
+      <rect x="702" y="180" width="296" height="156" rx="14" fill="#0f172a" stroke="#a78bfa"/>
+      <text x="724" y="214" fill="#c4b5fd">/api/diagnose</text>
+      <text x="724" y="244" font-size="15" font-weight="400" fill="#cbd5e1">組合照片＋情境＋初篩</text>
+      <text x="724" y="268" font-size="15" font-weight="400" fill="#cbd5e1">專家提示詞・解析 JSON</text>
+      <rect x="1102" y="52" width="316" height="284" rx="14" fill="#0f172a" stroke="#fbbf24"/>
+      <text x="1124" y="88" fill="#fcd34d" font-size="20">Gemma 3 12B</text>
+      <text x="1124" y="116" font-size="15" font-weight="400" fill="#94a3b8">多模態：看照片＋讀情境</text>
+      <g font-size="15" font-weight="400" fill="#cbd5e1"><text x="1124" y="160">◎ 病徵判讀</text><text x="1124" y="190">◎ 五維雷達分數</text><text x="1124" y="220">◎ 根因推演</text><text x="1124" y="250">◎ 修繕處方與預算</text></g>
+    </g>
+    <path d="M160 140 V176" stroke="#22d3ee" stroke-width="2" class="flow" marker-end="url(#m9)"/>
+    <path d="M458 140 V176" stroke="#60a5fa" stroke-width="2" class="flow" marker-end="url(#m9)"/>
+    <path d="M598 110 H640 V258 H698" fill="none" stroke="#e2e8f0" stroke-width="2" class="flow" marker-end="url(#m9)"/>
+    <text x="610" y="190" fill="#e2e8f0" font-size="14" font-weight="700">①</text>
+    <path d="M998 240 H1098" stroke="#fbbf24" stroke-width="2" class="flow" marker-end="url(#m9y)"/>
+    <text x="1048" y="230" text-anchor="middle" fill="#fbbf24" font-size="13">② 推論</text>
+    <path d="M1098 290 H1002" stroke="#fbbf24" stroke-width="2" class="flow" marker-end="url(#m9y)"/>
+    <text x="1048" y="312" text-anchor="middle" fill="#fbbf24" font-size="13">③ JSON</text>
+    <path d="M698 300 H656 V124 H602" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m9)"/>
+    <text x="662" y="330" fill="#94a3b8" font-size="13">④ 報告</text>
+    <circle r="6" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M598 110 H640 V258 H698"/></circle>
+    <circle r="6" fill="#fbbf24"><animateMotion dur="1.3s" begin=".6s" repeatCount="indefinite" path="M998 240 H1098"/></circle>
+    <circle r="6" fill="#fbbf24"><animateMotion dur="1.3s" begin="1.3s" repeatCount="indefinite" path="M1098 290 H1002"/></circle>
+    <circle r="6" fill="#94a3b8"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M698 300 H656 V124 H602"/></circle>
+    <!-- data layers -->
+    <g font-size="16" font-weight="700">
+      <rect x="0" y="392" width="440" height="60" rx="14" fill="#0f172a" stroke="#60a5fa"/><text x="22" y="428" fill="#f1f5f9">① 本機鑑定紀錄</text><text x="420" y="428" text-anchor="end" fill="#60a5fa" font-size="14">已實作</text>
+      <rect x="500" y="392" width="440" height="60" rx="14" fill="#0f172a" stroke="#34d399"/><text x="522" y="428" fill="#f1f5f9">② 回饋：準不準＋使用體驗</text><text x="920" y="428" text-anchor="end" fill="#34d399" font-size="14">已實作</text>
+      <rect x="1000" y="392" width="440" height="60" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-dasharray="6 5"/><text x="1022" y="428" fill="#f1f5f9">③ 匿名資料集 → 微調模型</text><text x="1420" y="428" text-anchor="end" fill="#a78bfa" font-size="14" class="blink">規劃中</text>
+    </g>
+    <path d="M444 422 H496" stroke="#64748b" stroke-width="2" class="flow" marker-end="url(#m9)"/>
+    <path d="M944 422 H996" stroke="#64748b" stroke-width="2" class="flow" marker-end="url(#m9)"/>
+  </svg>
+  <p class="rise d3 xs" style="margin-top:12px">引用的 GitHub Skill：huggingface/skills <b class="c-cyan">transformers-js</b>（本機 AI 初篩）、anthropics/skills <b class="c-violet">frontend-design</b>（屋主重點的資訊設計）</p>
+  <div class="foot"><span>線上版：gen-ai-app-rouge.vercel.app</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 evaluation & refs -->
+<section class="slide" data-title="評估與文獻">
+  <p class="kicker c-blue rise">09　評估方法、限制與參考文獻</p>
+  <h2 class="rise d1">誠實面對誤差，用數據驗證價值</h2>
+  <div class="grid rise d2" style="grid-template-columns:1fr 1fr 1.25fr;margin-top:22px;gap:20px">
+    <div class="card b-blue">
+      <h3 class="c-blue">成效指標</h3>
+      <ul style="margin:10px 0 0 20px">
+        <li class="small">初篩 Top-1 正確率</li>
+        <li class="small">使用者回饋「準」的比例</li>
+        <li class="small">報告幫助程度（1～5）</li>
+        <li class="small">SUS 易用性量表（Brooke, 1996）</li>
+      </ul>
+      <p class="xs" style="margin-top:10px">規劃邀請 10～15 位老屋屋主實測。</p>
+    </div>
+    <div class="card b-orange">
+      <h3 class="c-orange">目前限制</h3>
+      <ul style="margin:10px 0 0 20px">
+        <li class="small">準確率與 SUS 尚未實測</li>
+        <li class="small">零樣本結果受病徵描述用字影響</li>
+        <li class="small">線上版未設定金鑰，專家鑑定為示範內容</li>
+        <li class="small">預算級距為 AI 推估</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(148,163,184,.4)">
+      <h3>參考文獻</h3>
+      <ol style="margin:10px 0 0 20px">
+        <li class="xs">Akerlof, G. A. (1970). The market for "lemons." <i>Quarterly Journal of Economics</i>, 84(3).</li>
+        <li class="xs">Brooke, J. (1996). SUS: A "quick and dirty" usability scale.</li>
+        <li class="xs">Cha, Y.-J. et al. (2017). Deep learning-based crack damage detection using CNNs. <i>CACAIE</i>, 32(5).</li>
+        <li class="xs">Kung, R.-Y. et al. (2021). Application of deep learning and unmanned aerial vehicle on building maintenance. <i>Advances in Civil Engineering</i>.</li>
+        <li class="xs">Radford, A. et al. (2021). Learning transferable visual models from natural language supervision. <i>ICML</i>.</li>
+        <li class="xs">Zhang, C., &amp; Wang, S. (2024). Good at captioning, bad at counting: Benchmarking GPT-4V on Earth observation data. arXiv:2401.17600.</li>
+        <li class="xs">WHO (2009). Guidelines for indoor air quality: Dampness and mould.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card rise d3" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;border-color:rgba(52,211,153,.5)">
+    <p style="font-size:22px;font-weight:700;color:#f1f5f9">AI 是輔助，不是裁判：讓屋主看得懂、問得出、比得了價。</p>
+    <span class="tag c-green">gen-ai-app-rouge.vercel.app</span>
+  </div>
+  <div class="foot"><span>AquaCure AI 結構健檢師</span><span>10 / 10</span></div>
+</section>
+
+</div></div>
+<div class="nav"><button id="prev" aria-label="上一頁">◀</button><span id="pg">1 / 10</span><button id="next" aria-label="下一頁">▶</button><button id="fs" aria-label="全螢幕">⛶</button></div>
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  let i=0;
+  const fromHash=parseInt(location.hash.replace('#',''),10);
+  if(fromHash>=1&&fromHash<=slides.length) i=fromHash-1;
+  function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform='scale('+s+')';}
+  function countUp(el){const to=parseFloat(el.dataset.to);const t0=performance.now();
+    (function step(t){const p=Math.min(1,(t-t0)/1200);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(2);if(p<1)requestAnimationFrame(step);})(t0);}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);});
+    // restart CSS entrance animations
+    slides[i].querySelectorAll('.rise,.grow').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation='';});
+    slides[i].querySelectorAll('.count').forEach(countUp);
+    document.getElementById('pg').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+  }
+  addEventListener('resize',fit);fit();
+  addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1),10);if(h&&h-1!==i)show(h-1);});
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+    if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  function toggleFs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  document.getElementById('fs').onclick=toggleFs;
+  let x0=null;
+  addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+  show(i);
+})();
+</script>
+</body>
+</html>
