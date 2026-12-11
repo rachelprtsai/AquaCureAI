@@ -147,6 +147,10 @@
   ol.refs { padding-left: 22px; color: var(--body); font-size: 15px; }
   ol.refs li { margin-bottom: 8px; }
   footer { text-align: center; font-size: 14px; color: var(--muted); padding: 24px 20px 48px; }
+  .overview-fig{margin:18px 0 8px;background:#0b1120;border-radius:16px;padding:10px;overflow:hidden}
+  .overview-fig img{width:100%;height:auto;display:block;border-radius:10px}
+  .overview-fig figcaption{color:#94a3b8;font-size:13px;margin-top:6px;text-align:center}
+  .deck-btn{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,#0891b2,#7c3aed);color:#fff!important;font-weight:900;text-decoration:none}
 </style>
 </head>
 <body>
@@ -155,6 +159,7 @@
   <div class="topbar-inner">
     <a class="brand" href="/">🏠 AquaCure AI 結構健檢師</a>
     <nav aria-label="專題說明章節">
+      <a href="#overview">系統全貌</a>
       <a href="#motive">問題與理念</a>
       <a href="#core">核心</a>
       <a href="#data">資料</a>
@@ -165,6 +170,7 @@
       <a href="#limits">限制</a>
       <a href="#refs">文獻</a>
     </nav>
+    <a class="back" href="/deck.html">▶ 專題簡報</a>
     <a class="back" href="/">回到系統</a>
   </div>
 </header>
@@ -180,6 +186,16 @@
       <span>多模態生成式 AI</span><span>Transformers.js</span><span>Hugging Face</span><span>GitHub Skill</span><span>個人專題</span>
     </div>
   </div>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title">系統全貌：一張圖看懂問題、運作、架構與理論</h2>
+    <p>動態圖依序呈現問題與理念、運作機制、系統架構、理論基礎與資料累積。想看完整說明，請打開 <a href="/deck.html">十頁專題簡報</a>（可用鍵盤左右鍵或滑動翻頁）。</p>
+    <figure class="overview-fig">
+      <a href="/diagrams/system-overview-animated.svg" target="_blank" rel="noopener"><img src="/diagrams/system-overview-animated.svg" alt="AquaCure AI 系統全貌動態圖：問題與理念、運作機制、系統架構、理論基礎、資料累積" loading="lazy" width="1600" height="1830"></a>
+      <figcaption>點圖可另開完整大圖。</figcaption>
+    </figure>
+    <p><a class="deck-btn" href="/deck.html">▶ 開啟十頁專題簡報</a></p>
+  </section>
 
   <section id="motive" aria-labelledby="motive-title">
     <h2 id="motive-title">問題與理念：讓屋主看得懂牆上的警訊</h2>
@@ -317,7 +333,7 @@
           <tr><td>潮濕與黴菌的健康風險（WHO, 2009）</td><td>室內潮濕與黴菌會增加呼吸道症狀與過敏風險</td><td>五維雷達納入「黴菌致敏危害」，不只看外觀也看健康影響</td></tr>
           <tr><td>深度學習影像缺陷辨識（Cha et al., 2017；Kung et al., 2021）</td><td>卷積神經網路可從照片辨識裂縫與外牆缺陷，包含壁癌</td><td>以照片作為主要輸入，用 AI 做病徵初步判讀</td></tr>
           <tr><td>零樣本學習：CLIP（Radford et al., 2021）</td><td>以大量圖文配對訓練，不需另外訓練就能用文字描述分類照片</td><td>AI 影像初篩用 6 段病徵描述直接分類，免收集訓練資料、免金鑰</td></tr>
-          <tr><td>多模態大型模型的能力與限制（GPT-4V 評測，2024）</td><td>很會描述畫面，但細部定位與損害分級較弱</td><td>照片搭配文字情境一起分析；結果只作初判，提醒以師傅現場檢查為準</td></tr>
+          <tr><td>多模態大型模型的能力與限制（Zhang &amp; Wang, 2024）</td><td>很會描述畫面，但空間推理較弱，物件定位與計數表現不佳</td><td>照片搭配文字情境一起分析；結果只作初判，提醒以師傅現場檢查為準</td></tr>
           <tr><td>人機協作（human-in-the-loop）</td><td>AI 負責快速整理資訊，人負責最終判斷</td><td>介面標示「AI 輔助判讀，僅供參考」，初篩結果交給專家模型與師傅參考</td></tr>
           <tr><td>易用性評估：SUS 量表（Brooke, 1996）</td><td>10 題問卷快速衡量系統好不好用</td><td>研究方法規劃找 10～15 人操作後填 SUS，評估介面是否易懂</td></tr>
         </tbody>
@@ -432,9 +448,9 @@
       <li>Akerlof, G. A. (1970). <a href="https://doi.org/10.2307/1879431">The market for "lemons": Quality uncertainty and the market mechanism</a>. <i>Quarterly Journal of Economics</i>, 84(3), 488–500.</li>
       <li>Brooke, J. (1996). <a href="https://www.semanticscholar.org/paper/SUS:-A-'Quick-and-Dirty'-Usability-Scale-Brooke/79596de8da82cbb219e88b45c808b052606f765d">SUS: A "quick and dirty" usability scale</a>. In <i>Usability Evaluation in Industry</i>.</li>
       <li>Cha, Y.-J., Choi, W., &amp; Büyüköztürk, O. (2017). <a href="https://doi.org/10.1111/mice.12263">Deep learning-based crack damage detection using convolutional neural networks</a>. <i>Computer-Aided Civil and Infrastructure Engineering</i>, 32(5), 361–378.</li>
-      <li>Kung, R.-Y. et al. (2021). <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1155/2021/5598690">外牆缺陷影像辨識研究（以壁癌為例）</a>.</li>
+      <li>Kung, R.-Y. et al. (2021). <a href="https://doi.org/10.1155/2021/5598690">Application of deep learning and unmanned aerial vehicle on building maintenance</a>. <i>Advances in Civil Engineering</i>, 2021, 5598690.</li>
       <li>Radford, A. et al. (2021). <a href="https://arxiv.org/abs/2103.00020">Learning transferable visual models from natural language supervision</a>. <i>ICML 2021</i>.</li>
-      <li>GPT-4V 多模態模型評測 (2024). <a href="https://arxiv.org/html/2401.17600v1">arXiv:2401.17600</a>.</li>
+      <li>Zhang, C., &amp; Wang, S. (2024). <a href="https://arxiv.org/abs/2401.17600">Good at captioning, bad at counting: Benchmarking GPT-4V on Earth observation data</a>. arXiv:2401.17600.</li>
       <li>World Health Organization (2009). <a href="https://iris.who.int/handle/10665/164348">WHO guidelines for indoor air quality: Dampness and mould</a>.</li>
       <li>自由財經 (2026). <a href="https://ec.ltn.com.tw/article/breakingnews/5652438">第 3 季住宅屋齡統計</a>.</li>
     </ol>
