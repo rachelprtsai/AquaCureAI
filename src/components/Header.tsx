@@ -35,6 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
             <a href="#section-rootcause" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">💧 根因</a>
             <a href="#section-prescription" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">🛠️ 處方</a>
             <a href="#section-audio" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">📣 語音</a>
+            <a href="/about.html" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">📘 專題說明</a>
           </nav>
 
           {/* Zone 3: Action Buttons */}
