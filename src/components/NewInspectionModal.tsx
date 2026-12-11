@@ -4,6 +4,7 @@ import { PRESET_CASES } from '../data/initialCase';
 import { Upload, X, Image as ImageIcon, Sparkles, AlertCircle, Loader2 } from 'lucide-react';
 import { PrescreenPanel } from './PrescreenPanel';
 import { PrescreenResult } from '../lib/prescreen';
+import { compressImage } from '../lib/compressImage';
 
 interface NewInspectionModalProps {
   isOpen: boolean;
@@ -38,11 +39,9 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
       setImageFile(file);
       setSelectedPresetId('');
       setPrescreen(null);
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      compressImage(file)
+        .then((url) => setImagePreview(url))
+        .catch(() => setError('照片讀取失敗，請換一張試試'));
     }
   };
 
@@ -85,7 +84,15 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         }),
       });
 
-      const data = await res.json();
+      const raw = await res.text();
+      let data: any;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        if (res.status === 413) throw new Error('照片檔案太大，請換一張較小的照片再試');
+        if (res.status === 504) throw new Error('AI 分析逾時，請稍後再試一次');
+        throw new Error(`伺服器暫時無法回應（${res.status}），請稍後再試`);
+      }
       if (data.success && data.data) {
         onSuccess({ ...data.data, prescreen: prescreen || undefined });
         onClose();
