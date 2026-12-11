@@ -10,6 +10,7 @@ import { AudioMasterBroadcast } from './components/AudioMasterBroadcast';
 import { MasterQnA } from './components/MasterQnA';
 import { NewInspectionModal } from './components/NewInspectionModal';
 import { CertificateExportModal } from './components/CertificateExportModal';
+import { PrescreenBars } from './components/PrescreenPanel';
 import {
   ShieldAlert,
   Clock,
@@ -87,6 +88,22 @@ export default function App() {
             caseTitle={report.caseTitle}
           />
         </section>
+
+        {/* Section 1.5: Browser-side AI Prescreen (Transformers.js) */}
+        {report.prescreen && (
+          <section id="section-prescreen" className="scroll-mt-20" data-testid="prescreen-result">
+            <div className="bg-white rounded-2xl border-4 border-gray-900 p-5 sm:p-6" style={{ boxShadow: '6px 6px 0 #111827' }}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <h2 className="text-lg font-bold text-slate-900">AI 影像初篩結果</h2>
+                <span className="text-xs text-slate-500">瀏覽器本機執行 Transformers.js（CLIP 零樣本分類）</span>
+              </div>
+              <p className="text-sm text-slate-700 mb-3">
+                最接近的類別：<strong>{report.prescreen.items[0]?.label}</strong>（{((report.prescreen.items[0]?.score || 0) * 100).toFixed(1)}%）。此結果為快速初篩，已提供給專家鑑定模型參考。
+              </p>
+              <PrescreenBars result={report.prescreen} />
+            </div>
+          </section>
+        )}
 
         {/* Section 2: 5-Dimensional Radar Chart & Scores */}
         <section id="section-radar" className="scroll-mt-20">

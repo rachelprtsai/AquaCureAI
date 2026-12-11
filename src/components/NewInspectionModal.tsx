@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { DiagnosisReport } from '../types/diagnosis';
 import { PRESET_CASES } from '../data/initialCase';
 import { Upload, X, Image as ImageIcon, Sparkles, AlertCircle, Loader2 } from 'lucide-react';
+import { PrescreenPanel } from './PrescreenPanel';
+import { PrescreenResult } from '../lib/prescreen';
 
 interface NewInspectionModalProps {
   isOpen: boolean;
@@ -24,6 +26,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [prescreen, setPrescreen] = useState<PrescreenResult | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -34,6 +37,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
     if (file) {
       setImageFile(file);
       setSelectedPresetId('');
+      setPrescreen(null);
       const reader = new FileReader();
       reader.onload = () => {
         setImagePreview(reader.result as string);
@@ -46,6 +50,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
     setSelectedPresetId(preset.id);
     setImagePreview(preset.imagePath);
     setImageFile(null);
+    setPrescreen(null);
     setHouseAge(typeof preset.houseAge === 'number' ? preset.houseAge : 28);
     setLocationCategory(preset.locationCategory);
     setUserContext(preset.userContext);
@@ -60,7 +65,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
       if (selectedPresetId) {
         const found = PRESET_CASES.find((p) => p.id === selectedPresetId);
         if (found) {
-          onSuccess(found);
+          onSuccess({ ...found, prescreen: prescreen || undefined });
           onClose();
           return;
         }
@@ -72,16 +77,17 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           imageBase64: imagePreview.startsWith('data:') ? imagePreview : undefined,
-          imagePath: !imagePreview.startsWith('data:') && imagePreview ? imagePreview : '/public/assets/aistudio/_____f96f79e1.jpg',
+          imagePath: !imagePreview.startsWith('data:') && imagePreview ? imagePreview : '/assets/aistudio/_____f96f79e1.jpg',
           houseAge,
           locationCategory,
           userContext,
+          prescreen,
         }),
       });
 
       const data = await res.json();
       if (data.success && data.data) {
-        onSuccess(data.data);
+        onSuccess({ ...data.data, prescreen: prescreen || undefined });
         onClose();
       } else {
         throw new Error(data.error || '診斷未能成功完成');
@@ -178,6 +184,8 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
             )}
           </div>
         </div>
+
+        <PrescreenPanel imageSrc={imagePreview} result={prescreen} onResult={setPrescreen} />
 
         {/* Form Inputs: House Age, Location, Situation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">

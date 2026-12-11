@@ -1,3 +1,5 @@
+import type { PrescreenResult } from '../lib/prescreen';
+
 export interface ExteriorSymptomItem {
   name: string;
   location: string;
@@ -52,6 +54,7 @@ export interface DiagnosisReport {
   root_cause_analysis: RootCauseAnalysis;
   repair_prescription: RepairPrescription;
   audio_speech_script: string;
+  prescreen?: PrescreenResult; // 瀏覽器端 Transformers.js 影像初篩結果
 }
 
 export interface ChatMessage {

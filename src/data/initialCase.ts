@@ -7,7 +7,7 @@ export const INITIAL_USER_CASE: DiagnosisReport = {
   houseAge: 28,
   locationCategory: '主臥室鄰衛浴隔間外牆與鋁窗檯下緣',
   userContext: '這面牆是主臥室靠近衛浴的外牆，屋齡大約 28 年。最近一兩個月開始油漆一直掉粉，摸起來微濕，特別是有人洗完澡後，牆角泛黃的水痕感覺會擴大。請幫我評估嚴重程度與維修步驟。',
-  imagePath: '/public/assets/aistudio/_____f96f79e1.jpg',
+  imagePath: '/assets/aistudio/_____f96f79e1.jpg',
   exterior_symptoms: {
     summary: '窗檯下方及裙樓踢腳區出現嚴重漆面起泡成片剝落，伴隨明顯水泥砂漿粉化、白華（毛狀氫氧化鈣）鹽類結晶析出，窗框接縫處可見深黑色黴斑聚集帶，牆身留有層疊泛黃水漬浸潤圈。',
     features: [
@@ -103,7 +103,7 @@ export const PRESET_CASES: DiagnosisReport[] = [
     houseAge: 35,
     locationCategory: '頂樓客廳天花板中央及橫樑交界處',
     userContext: '連日梅雨季過後，頂樓天花板水泥塊突然剝落掉一塊，露出黑褐色生鏽鋼筋，周圍全是土黃色水痕。',
-    imagePath: '/public/assets/aistudio/_____f96f79e1.jpg',
+    imagePath: '/assets/aistudio/_____f96f79e1.jpg',
     exterior_symptoms: {
       summary: '頂板混凝土保護層爆裂脫落，主筋外露且有明顯層狀氧化鐵鏽斑，伴隨水泥塊剝落坑洞與水漬痕跡。',
       features: [
@@ -156,7 +156,7 @@ export const PRESET_CASES: DiagnosisReport[] = [
     houseAge: 18,
     locationCategory: '客廳迎風向落地鋁門窗下角與踢腳木地板',
     userContext: '每次颱風或東北季風暴雨，鋁窗右下角就會狂冒水泡，木地板已經吸水發黑發臭。',
-    imagePath: '/public/assets/aistudio/_____f96f79e1.jpg',
+    imagePath: '/assets/aistudio/_____f96f79e1.jpg',
     exterior_symptoms: {
       summary: '鋁窗外框45度接角及牆面坎縫處矽利康開裂，木地板黑化翹曲，踢腳板發霉。',
       features: [
