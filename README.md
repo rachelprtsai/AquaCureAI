@@ -25,6 +25,18 @@ short_description: 老屋壁癌與滲漏水多模態影像智能診斷（Gemma�
 - 鑑定書預覽與列印
 - 介面風格：高對比配色、活潑可愛的視覺設計（靜態預覽頁與 React 互動版基底已同步調整）
 
+## AI 影像初篩（Transformers.js，瀏覽器本機執行）
+
+在「新照片健檢」視窗選擇照片後，可按「開始初篩」，於瀏覽器內以 CLIP 零樣本影像分類判斷照片較接近哪一類病徵（壁癌白華粉化、滲水水漬黃斑、黑色黴斑、漆面起泡剝落、牆面裂縫、正常牆面）。結果會顯示在報告中，並作為提示一併送給後端專家鑑定模型參考。
+
+- 模型：[`Xenova/clip-vit-base-patch32`](https://huggingface.co/Xenova/clip-vit-base-patch32)（8 位元量化版，約 150MB，首次下載後由瀏覽器快取）
+- 不需 Hugging Face 金鑰、不產生推論費用，照片不會上傳到伺服器
+- 程式：`src/workers/prescreen.worker.ts`（Web Worker）、`src/lib/prescreen.ts`、`src/components/PrescreenPanel.tsx`
+
+### 參考的 Skill
+
+- **transformers-js**（[huggingface/skills](https://github.com/huggingface/skills/tree/main/skills/transformers-js)）：Hugging Face 官方 Agent Skill，說明如何以 Transformers.js 在瀏覽器或 Node.js 執行 Hub 上的模型。本專案參考其 pipeline API、指定模型與 dtype、progress_callback 下載進度、在 Web Worker 中執行以免卡住畫面，以及重用單一 pipeline 的做法。
+
 ## 技術架構
 - **Frontend**: React 19 + Vite + TypeScript + Tailwind CSS
 - **Backend（可選/依部署方式）**:

@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    worker: { format: 'es' as const },
+    optimizeDeps: { exclude: ['@huggingface/transformers'] },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

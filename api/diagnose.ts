@@ -1,5 +1,6 @@
 import { HfInference } from '@huggingface/inference';
 import { INITIAL_USER_CASE } from '../src/data/initialCase';
+import { prescreenToPromptText } from '../src/lib/prescreenPrompt';
 
 const hfModel = process.env.HF_MODEL || 'google/gemma-3-12b-it';
 
@@ -22,7 +23,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const { imageBase64, imagePath, userContext, houseAge, locationCategory } = body;
+    const { imageBase64, imagePath, userContext, houseAge, locationCategory, prescreen } = body;
 
     let imageData: { mimeType: string; data: string } | null = null;
     if (imageBase64) {
@@ -100,7 +101,7 @@ export default async function handler(req: any, res: any) {
 【建物位置】：${locationCategory || '主臥室靠近衛浴外牆及窗檯'}
 【推估屋齡】：${houseAge || 28} 年
 【屋況補充情境】：${userContext || '最近一兩個月開始油漆一直掉粉，摸起來微濕，特別是有人洗完澡後，牆角泛黃的水痕感覺會擴大。'}
-
+${prescreenToPromptText(prescreen) ? `【影像初篩參考】：${prescreenToPromptText(prescreen)}\n` : ''}
 請依據多模態影像病徵特徵與情境，嚴格輸出符合上述 5 大維度的純 JSON 結構。`;
 
     const userContent: any[] = [];

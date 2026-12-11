@@ -5,6 +5,7 @@ import fs from 'fs';
 import dotenv from 'dotenv';
 import { HfInference } from '@huggingface/inference';
 import { INITIAL_USER_CASE } from './src/data/initialCase.ts';
+import { prescreenToPromptText } from './src/lib/prescreenPrompt.ts';
 
 dotenv.config();
 
@@ -74,7 +75,7 @@ app.get('/api/initial-case', (_req, res) => {
 // 2. Multimodal Diagnostic Endpoint
 app.post('/api/diagnose', async (req, res) => {
   try {
-    const { imageBase64, imagePath, userContext, houseAge, locationCategory } = req.body;
+    const { imageBase64, imagePath, userContext, houseAge, locationCategory, prescreen } = req.body;
 
     let imageData: { mimeType: string; data: string } | null = null;
 
@@ -158,7 +159,7 @@ app.post('/api/diagnose', async (req, res) => {
 【建物位置】：${locationCategory || '主臥室靠近衛浴外牆及窗檯'}
 【推估屋齡】：${houseAge || 28} 年
 【屋況補充情境】：${userContext || '最近一兩個月開始油漆一直掉粉，摸起來微濕，特別是有人洗完澡後，牆角泛黃的水痕感覺會擴大。'}
-
+${prescreenToPromptText(prescreen) ? `【影像初篩參考】：${prescreenToPromptText(prescreen)}\n` : ''}
 請依據多模態影像病徵特徵與情境，嚴格輸出符合上述 5 大維度的純 JSON 結構。`;
 
     const userContent: any[] = [];
@@ -193,7 +194,7 @@ app.post('/api/diagnose', async (req, res) => {
         houseAge: houseAge || 28,
         locationCategory: locationCategory || '牆面與窗檯下緣',
         userContext: userContext || '',
-        imagePath: imagePath || '/public/assets/aistudio/_____f96f79e1.jpg',
+        imagePath: imagePath || '/assets/aistudio/_____f96f79e1.jpg',
       },
     });
   } catch (error: any) {
