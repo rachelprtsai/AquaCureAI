@@ -12,6 +12,7 @@ import { NewInspectionModal } from './components/NewInspectionModal';
 import { CertificateExportModal } from './components/CertificateExportModal';
 import { PrescreenBars } from './components/PrescreenPanel';
 import { OwnerSummary } from './components/OwnerSummary';
+import { FeedbackHistory } from './components/FeedbackHistory';
 import {
   ShieldAlert,
   Clock,
@@ -126,6 +127,11 @@ export default function App() {
         {/* Section 4: 3-Phase Repair Prescription Plan */}
         <section id="section-prescription" className="scroll-mt-20">
           <PrescriptionPlan prescription={report.repair_prescription} />
+        </section>
+
+        {/* Section 4.5: User feedback & local history (data accumulation) */}
+        <section id="section-feedback" className="scroll-mt-20">
+          <FeedbackHistory report={report} />
         </section>
 
         {/* Section 5: Master Audio Speech Script & Player */}
