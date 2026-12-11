@@ -155,9 +155,10 @@
   <div class="topbar-inner">
     <a class="brand" href="/">🏠 AquaCure AI 結構健檢師</a>
     <nav aria-label="專題說明章節">
-      <a href="#motive">理念</a>
+      <a href="#motive">問題與理念</a>
       <a href="#core">核心</a>
       <a href="#data">資料</a>
+      <a href="#accumulate">資料累積</a>
       <a href="#theory">理論</a>
       <a href="#features">特色</a>
       <a href="#tech">技術與 Skill</a>
@@ -172,14 +173,16 @@
   <div class="hero">
     <h1>AquaCure AI 結構健檢師：<br>老屋壁癌與滲漏水 AI 初步健檢</h1>
     <p>屋主上傳一張牆面照片，再補充屋齡、位置與屋況，系統先在瀏覽器裡做 AI 影像初篩，再由多模態模型產生鑑定報告：病徵、五維風險雷達、漏水根因與三階段修繕處方。</p>
+    <p><b>要解決的問題：</b>屋主看不懂壁癌與漏水的嚴重程度，無法判斷要不要修、怎麼修，也難以和師傅溝通、比較報價。</p>
+    <p><b>目標使用者：</b>30 年以上老屋的屋主與租屋族。<b>成效指標：</b>初篩正確率、使用者回饋的準確比例、SUS 易用性分數。</p>
     <p class="verdict">AI 是輔助，不是裁判：結果供屋主初步判斷與和師傅溝通，最後以師傅現場檢查為準。</p>
     <div class="tags">
-      <span>多模態生成式 AI</span><span>Transformers.js</span><span>Hugging Face</span><span>3 個 GitHub Skill</span><span>個人專題</span>
+      <span>多模態生成式 AI</span><span>Transformers.js</span><span>Hugging Face</span><span>GitHub Skill</span><span>個人專題</span>
     </div>
   </div>
 
   <section id="motive" aria-labelledby="motive-title">
-    <h2 id="motive-title">理念：讓屋主看得懂牆上的警訊</h2>
+    <h2 id="motive-title">問題與理念：讓屋主看得懂牆上的警訊</h2>
     <p class="lead">老屋越來越多，但多數屋主看不懂壁癌與漏水的嚴重程度，和師傅之間也有明顯的資訊落差。</p>
     <div class="grid c3">
       <div class="card y">
@@ -245,6 +248,21 @@
         </ul>
       </div>
     </div>
+    <h3 style="margin-top:28px;">參考資料與知識來源</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%;">內容</th><th style="width:36%;">來源</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>AI 影像初篩模型</td><td><a href="https://huggingface.co/Xenova/clip-vit-base-patch32">Xenova/clip-vit-base-patch32</a>（Hugging Face，源自 OpenAI CLIP）</td><td>零樣本影像分類，8 位元量化版，於瀏覽器執行</td></tr>
+          <tr><td>專家鑑定模型</td><td><a href="https://huggingface.co/google/gemma-3-12b-it">google/gemma-3-12b-it</a>（Hugging Face）</td><td>多模態模型，讀取照片與文字情境，輸出結構化 JSON</td></tr>
+          <tr><td>病徵分類與五維指標</td><td>外牆缺陷影像辨識研究（Cha et al., 2017；Kung et al., 2021）、WHO 潮濕與黴菌指引（2009）</td><td>決定 6 類病徵與「黴菌致敏危害」等評估面向</td></tr>
+          <tr><td>老屋現況數據</td><td>自由財經（2026）第 3 季住宅屋齡統計</td><td>30 年以上住宅約占 61.36%，作為問題背景</td></tr>
+          <tr><td>修繕處方與預算級距</td><td>由專家鑑定模型依照片與情境推估</td><td>屬 AI 推估，不是正式估價，實際以師傅現場報價為準</td></tr>
+          <tr><td>使用者回饋資料</td><td>使用者在 App 中的「這次的判斷準嗎？」回饋</td><td>見下方「資料累積」，存於使用者自己的瀏覽器</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3 style="margin-top:28px;">輸出資料（專家鑑定回傳的 JSON，節錄）</h3>
 <pre><code>{
   "exterior_symptoms": { "summary": "…", "features": [ { "name": "白華（壁癌）鹼性鹽晶析出", "severity": "severe" } ] },
@@ -262,9 +280,33 @@
     <p class="note">五維分數皆為 0～100。上面數值取自範例案例「28 年老屋主臥衛浴隔間外牆」，實際分數依每次鑑定而定。</p>
   </section>
 
+  <section id="accumulate" aria-labelledby="accumulate-title">
+    <h2 id="accumulate-title">資料累積：使用者的回饋讓模型越用越準</h2>
+    <p class="lead">資料分三層累積。第 1、2 層已實作，全部存在使用者自己的瀏覽器；第 3 層需使用者同意，列為後續規劃。</p>
+    <ol class="flow">
+      <li class="new">
+        <h3>本機鑑定紀錄<span class="badge-new">已實作</span></h3>
+        <p>使用者按「儲存到我的紀錄」後，鑑定結果（急迫度、五維分數、初篩類別）存在瀏覽器（localStorage，最多 50 筆），可比較同一面牆不同時間的變化，也可逐筆刪除或全部清除。</p>
+      </li>
+      <li class="new">
+        <h3>使用者回饋與標註<span class="badge-new">已實作</span></h3>
+        <p>報告中的「這次的判斷準嗎？」讓使用者回答準、不太準或不確定；不準時可選正確的病徵類別。勾選後才保存 224 像素縮圖（不含拍攝地點等資訊），並可一鍵匯出成 JSON 標註資料。</p>
+      </li>
+      <li>
+        <h3>匿名標註資料集與模型微調（規劃中）</h3>
+        <p>經使用者同意後匯集匿名的「照片縮圖＋正確類別」，累積足夠數量後以 Hugging Face vision-trainer Skill 微調影像分類模型，取代目前的零樣本初篩，再用新的回饋持續驗證。</p>
+      </li>
+    </ol>
+    <figure style="margin-top:24px;">
+      <img src="/about/feedback.png" alt="報告中的回饋區塊：AI 初篩判斷為滲水水漬黃斑 49.0%，使用者選擇不太準並改選黑色黴斑，勾選保存縮圖後儲存；右側顯示我的鑑定紀錄 1 筆，可匯出或清除" loading="lazy" width="1280" height="900">
+      <figcaption>回饋與紀錄：使用者把初篩的「滲水水漬黃斑」更正為「黑色黴斑」並儲存，右側是本機紀錄，可匯出成標註資料。</figcaption>
+    </figure>
+    <p class="note">資料循環：使用者回饋 → 累積標註資料 → 微調模型 → 初篩更準 → 更多使用者願意使用與回饋。</p>
+  </section>
+
   <section id="theory" aria-labelledby="theory-title">
     <h2 id="theory-title">理論：每個設計都有依據</h2>
-    <p class="lead">下表由問題面排到技術面，說明每個理論如何對應到 App 的設計。</p>
+    <p class="lead"><b>理論主線：</b>屋主與師傅之間存在資訊不對稱，App 用多模態 AI 把照片轉成看得懂的風險資訊來縮小落差；但 AI 有誤差，所以採人機協作，AI 只做輔助判讀，最後由師傅確認。下表的其他理論支撐這條主線的各個環節。</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -307,8 +349,8 @@
         <p>病徵熱點、滲漏根因、三階段修繕處方，附預算級距、材料與工期。</p>
       </div>
       <div class="card">
-        <h3>自動化測試</h3>
-        <p>以 Playwright 自動跑完「上傳、初篩、鑑定、報告」整個流程並截圖驗證。</p>
+        <h3>本機紀錄與回饋</h3>
+        <p>鑑定結果可存在自己的瀏覽器追蹤變化，並回饋判斷準不準，匯出成標註資料。</p>
       </div>
     </div>
     <div class="grid c2" style="margin-top:28px;">
@@ -324,7 +366,7 @@
   </section>
 
   <section id="tech" aria-labelledby="tech-title">
-    <h2 id="tech-title">技術：引用 3 個 GitHub Skill 強化 App</h2>
+    <h2 id="tech-title">技術：引用 GitHub Skill 強化 App</h2>
     <p class="lead">依課程要求，從 GitHub 找到可增強 Web App 的 Skill，參考其做法融入作品。</p>
     <div class="table-wrap">
       <table>
@@ -344,12 +386,6 @@
             <td>介面設計與寫作原則：用使用者看得懂的白話、最重要的資訊放最前面</td>
             <td>報告開頭新增「屋主重點」，並把「師傅認證」字樣改成「AI 輔助判讀，僅供參考」。改善：舊版資訊多、術語多，屋主不易看出嚴不嚴重</td>
           </tr>
-          <tr>
-            <td>webapp-testing</td>
-            <td><a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">anthropics/skills</a></td>
-            <td>教 AI 用 Playwright 操作網頁、等待結果並截圖檢查</td>
-            <td>自動跑完整流程並截圖。改善：舊版只能手動點測；自動測試也抓到範例照片因 Git LFS 未啟用而破圖的問題</td>
-          </tr>
         </tbody>
       </table>
     </div>
@@ -363,7 +399,6 @@
           <tr><td>專家鑑定與問師傅</td><td>Hugging Face Inference：google/gemma-3-12b-it 多模態模型</td></tr>
           <tr><td>語音</td><td>瀏覽器內建語音合成（Web Speech API）</td></tr>
           <tr><td>後端與部署</td><td>Vercel Serverless Functions、GitHub 版本控制、Vercel 自動部署</td></tr>
-          <tr><td>測試</td><td>Playwright（Chromium）</td></tr>
         </tbody>
       </table>
     </div>
@@ -386,7 +421,7 @@
       </div>
       <div class="card">
         <h3>尚待實測評估</h3>
-        <p>病徵辨識正確率、重複診斷一致性與 SUS 易用性評估尚未實測，列為後續工作。</p>
+        <p>病徵辨識正確率、重複診斷一致性與 SUS 易用性評估尚未實測；目前的回饋資料只存在各使用者的裝置，尚未匯集。</p>
       </div>
     </div>
   </section>
