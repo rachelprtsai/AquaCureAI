@@ -7,7 +7,7 @@ import { RadarChart } from './components/RadarChart';
 import { RootCauseCard } from './components/RootCauseCard';
 import { PrescriptionPlan } from './components/PrescriptionPlan';
 import { AudioMasterBroadcast } from './components/AudioMasterBroadcast';
-import { MasterQnA } from './components/MasterQnA';
+import { UserFeedback } from './components/UserFeedback';
 import { NewInspectionModal } from './components/NewInspectionModal';
 import { CertificateExportModal } from './components/CertificateExportModal';
 import { PrescreenBars } from './components/PrescreenPanel';
@@ -139,9 +139,9 @@ export default function App() {
           <AudioMasterBroadcast script={report.audio_speech_script} />
         </section>
 
-        {/* Section 6: Interactive Master Q&A */}
-        <section id="section-qna" className="scroll-mt-20">
-          <MasterQnA report={report} />
+        {/* Section 6: User experience feedback (replaces the old canned Q&A) */}
+        <section id="section-user-feedback" className="scroll-mt-20">
+          <UserFeedback report={report} />
         </section>
       </main>
 
