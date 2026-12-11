@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaCure AI 結構健檢師｜專題說明</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+  :root {
+    --ink: #111827;
+    --body: #374151;
+    --muted: #6b7280;
+    --cream: #fffbeb;
+    --paper: #ffffff;
+    --cyan: #0e7490;
+    --cyan-soft: #cffafe;
+    --yellow: #facc15;
+    --yellow-soft: #fef3c7;
+    --pink-soft: #fce7f3;
+    --rose: #be123c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.75;
+  }
+  a { color: var(--cyan); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: linear-gradient(90deg, #fde047, #f9a8d4 55%, #67e8f9);
+    border-bottom: 4px solid var(--ink);
+  }
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 900; text-decoration: none; color: var(--ink);
+    background: rgba(255,255,255,.85); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .topbar nav { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+  .topbar nav a {
+    font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
+    background: rgba(255,255,255,.8); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px;
+  }
+  .topbar nav a:hover { background: #fff; }
+  .topbar nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .topbar { position: static; }
+    .brand { flex: 1; }
+    .topbar nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  }
+  .back {
+    font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; white-space: nowrap;
+    background: #2563eb; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* Hero */
+  .hero {
+    background: var(--paper); border: 4px solid var(--ink); border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--ink); padding: 40px 36px; margin-bottom: 56px;
+  }
+  .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.25; margin: 0 0 16px; font-weight: 900; }
+  .hero p { font-size: 18px; color: var(--body); margin: 0 0 12px; max-width: 46em; }
+  .hero .verdict {
+    display: inline-block; margin-top: 8px; font-weight: 700; font-size: 16px;
+    background: var(--yellow-soft); border: 2px solid var(--ink); border-radius: 12px; padding: 8px 14px;
+  }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .tags span {
+    font-size: 14px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; background: var(--cyan-soft);
+  }
+
+  /* Sections */
+  section { margin-bottom: 64px; scroll-margin-top: 90px; }
+  h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.35; margin: 0 0 8px; font-weight: 900; }
+  .lead { font-size: 17px; color: var(--body); margin: 0 0 24px; max-width: 46em; }
+  h3 { font-size: 19px; margin: 0 0 8px; font-weight: 700; }
+  p { margin: 0 0 10px; }
+
+  .grid { display: grid; gap: 20px; }
+  .grid.c2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid.c3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; padding: 22px 22px 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .card p, .card li { color: var(--body); font-size: 16px; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card.y { background: var(--yellow-soft); }
+  .card.c { background: var(--cyan-soft); }
+  .card.p { background: var(--pink-soft); }
+
+  /* Flow */
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: step; }
+  .flow li {
+    counter-increment: step; position: relative;
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 16px 18px 14px 72px;
+  }
+  .flow li::before {
+    content: counter(step); position: absolute; left: 16px; top: 14px;
+    width: 40px; height: 40px; border-radius: 50%; background: var(--cyan); color: #fff;
+    font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center;
+  }
+  .flow li.new { background: var(--cyan-soft); }
+  .flow h3 { margin-bottom: 4px; }
+  .flow p { color: var(--body); font-size: 16px; margin: 0; }
+  .badge-new {
+    display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--rose);
+    border-radius: 6px; padding: 0 8px; margin-left: 6px; vertical-align: middle;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 12px 14px; font-weight: 700; }
+  td { padding: 12px 14px; border-top: 2px solid #e5e7eb; vertical-align: top; color: var(--body); }
+  td:first-child { color: var(--ink); font-weight: 700; }
+
+  pre {
+    background: var(--ink); color: #e5e7eb; border-radius: 14px; padding: 16px 18px; overflow-x: auto;
+    font-size: 14px; line-height: 1.6; margin: 0;
+  }
+
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border: 3px solid var(--ink); border-radius: 14px; background: #fff; }
+  figcaption { font-size: 15px; color: var(--body); margin-top: 10px; }
+
+  .note {
+    border-left: 6px solid var(--yellow); background: var(--paper); padding: 14px 18px; border-radius: 0 12px 12px 0;
+    color: var(--body); font-size: 16px; margin-top: 20px;
+  }
+  ol.refs { padding-left: 22px; color: var(--body); font-size: 15px; }
+  ol.refs li { margin-bottom: 8px; }
+  footer { text-align: center; font-size: 14px; color: var(--muted); padding: 24px 20px 48px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">🏠 AquaCure AI 結構健檢師</a>
+    <nav aria-label="專題說明章節">
+      <a href="#motive">理念</a>
+      <a href="#core">核心</a>
+      <a href="#data">資料</a>
+      <a href="#theory">理論</a>
+      <a href="#features">特色</a>
+      <a href="#tech">技術與 Skill</a>
+      <a href="#limits">限制</a>
+      <a href="#refs">文獻</a>
+    </nav>
+    <a class="back" href="/">回到系統</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>AquaCure AI 結構健檢師：<br>老屋壁癌與滲漏水 AI 初步健檢</h1>
+    <p>屋主上傳一張牆面照片，再補充屋齡、位置與屋況，系統先在瀏覽器裡做 AI 影像初篩，再由多模態模型產生鑑定報告：病徵、五維風險雷達、漏水根因與三階段修繕處方。</p>
+    <p class="verdict">AI 是輔助，不是裁判：結果供屋主初步判斷與和師傅溝通，最後以師傅現場檢查為準。</p>
+    <div class="tags">
+      <span>多模態生成式 AI</span><span>Transformers.js</span><span>Hugging Face</span><span>3 個 GitHub Skill</span><span>個人專題</span>
+    </div>
+  </div>
+
+  <section id="motive" aria-labelledby="motive-title">
+    <h2 id="motive-title">理念：讓屋主看得懂牆上的警訊</h2>
+    <p class="lead">老屋越來越多，但多數屋主看不懂壁癌與漏水的嚴重程度，和師傅之間也有明顯的資訊落差。</p>
+    <div class="grid c3">
+      <div class="card y">
+        <h3>老屋問題普遍</h3>
+        <p>全國 30 年以上的住宅約占 61.36%（2026 年第 3 季），壁癌、水漬、黴斑是常見困擾。</p>
+      </div>
+      <div class="card c">
+        <h3>病徵外觀相近</h3>
+        <p>白華、水漬、黴斑、裂縫看起來很像，一般人難以判斷嚴不嚴重、該不該馬上處理。</p>
+      </div>
+      <div class="card p">
+        <h3>屋主與師傅的資訊落差</h3>
+        <p>不清楚漏水從哪來、要做哪些工序、大概要多少錢，就很難和師傅溝通或比較報價。</p>
+      </div>
+    </div>
+    <p class="note">研究目的：做出一個多模態 Web App，把照片與屋況描述轉成一般人看得懂的風險資訊，並評估 AI 判讀這類照片的準確度與限制。</p>
+  </section>
+
+  <section id="core" aria-labelledby="core-title">
+    <h2 id="core-title">核心：照片進來，兩段式 AI 判讀，屋主看得懂的報告出去</h2>
+    <p class="lead">使用者的操作依序如下，第 2 步是本次引用 Skill 新增的功能。</p>
+    <ol class="flow">
+      <li>
+        <h3>上傳照片與情境</h3>
+        <p>牆面照片，加上屋齡、病徵所在位置與屋況描述（例如洗澡後水痕會擴大）。也可以直接選範例案例。</p>
+      </li>
+      <li class="new">
+        <h3>AI 影像初篩<span class="badge-new">新增</span></h3>
+        <p>在瀏覽器內以 Transformers.js 執行 CLIP 模型，比對 6 類病徵：壁癌白華粉化、滲水水漬黃斑、黑色黴斑、漆面起泡剝落、牆面裂縫、正常牆面，並顯示各類信心度。</p>
+      </li>
+      <li>
+        <h3>專家鑑定</h3>
+        <p>照片、情境與初篩結果一起送給 Gemma 3 12B 多模態模型，依固定格式輸出 JSON。</p>
+      </li>
+      <li>
+        <h3>鑑定報告</h3>
+        <p>屋主重點（白話結論）、病徵熱點、五維結構健康雷達、滲漏根因與水氣路徑、三階段修繕處方（預算、材料、工期）。</p>
+      </li>
+      <li>
+        <h3>延伸互動</h3>
+        <p>師傅語音播報（瀏覽器內建語音合成）、線上問師傅、鑑定書預覽與列印。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="data" aria-labelledby="data-title">
+    <h2 id="data-title">資料：輸入什麼、輸出什麼、怎麼保護</h2>
+    <div class="grid c2">
+      <div class="card">
+        <h3>輸入資料</h3>
+        <ul>
+          <li>一張牆面照片（上傳或範例案例）</li>
+          <li>建築估計屋齡、病徵所在空間位置</li>
+          <li>屋況補充情境：下雨、洗澡、水管走向等觀察</li>
+        </ul>
+      </div>
+      <div class="card y">
+        <h3>隱私保護</h3>
+        <ul>
+          <li>AI 影像初篩在使用者的瀏覽器內執行，初篩階段照片不會上傳到伺服器</li>
+          <li>按下「專家鑑定」時，照片才會送到 Hugging Face 的模型分析</li>
+          <li>不需要輸入姓名、地址等個人資料</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:28px;">輸出資料（專家鑑定回傳的 JSON，節錄）</h3>
+<pre><code>{
+  "exterior_symptoms": { "summary": "…", "features": [ { "name": "白華（壁癌）鹼性鹽晶析出", "severity": "severe" } ] },
+  "radar_scores": {
+    "moisture_saturation": 84,     // 潮濕滲透度
+    "efflorescence_severity": 88,  // 表面粉化度
+    "rebar_rust_risk": 42,         // 鋼筋結構受損風險
+    "mold_hazard": 78,             // 居家黴菌致敏危害
+    "urgency_index": 85            // 修繕急迫度
+  },
+  "root_cause_analysis": { "primary_cause": "…", "moisture_pathway": "…" },
+  "repair_prescription": { "phase_1": "…", "phase_2": "…", "phase_3": "…", "budget_range": "NT$ 18,000 ~ 32,000" },
+  "prescreen": { "model": "Xenova/clip-vit-base-patch32", "items": [ { "label": "滲水水漬黃斑", "score": 0.49 } ] }
+}</code></pre>
+    <p class="note">五維分數皆為 0～100。上面數值取自範例案例「28 年老屋主臥衛浴隔間外牆」，實際分數依每次鑑定而定。</p>
+  </section>
+
+  <section id="theory" aria-labelledby="theory-title">
+    <h2 id="theory-title">理論：每個設計都有依據</h2>
+    <p class="lead">下表由問題面排到技術面，說明每個理論如何對應到 App 的設計。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:24%;">理論或研究</th><th style="width:34%;">重點</th><th>對應到 App 的設計</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>資訊不對稱（Akerlof, 1970）</td><td>資訊少的一方難以判斷品質與價格</td><td>報告提供漏水來源、三階段工序、預算級距，讓屋主有依據和師傅溝通、比較報價</td></tr>
+          <tr><td>潮濕與黴菌的健康風險（WHO, 2009）</td><td>室內潮濕與黴菌會增加呼吸道症狀與過敏風險</td><td>五維雷達納入「黴菌致敏危害」，不只看外觀也看健康影響</td></tr>
+          <tr><td>深度學習影像缺陷辨識（Cha et al., 2017；Kung et al., 2021）</td><td>卷積神經網路可從照片辨識裂縫與外牆缺陷，包含壁癌</td><td>以照片作為主要輸入，用 AI 做病徵初步判讀</td></tr>
+          <tr><td>零樣本學習：CLIP（Radford et al., 2021）</td><td>以大量圖文配對訓練，不需另外訓練就能用文字描述分類照片</td><td>AI 影像初篩用 6 段病徵描述直接分類，免收集訓練資料、免金鑰</td></tr>
+          <tr><td>多模態大型模型的能力與限制（GPT-4V 評測，2024）</td><td>很會描述畫面，但細部定位與損害分級較弱</td><td>照片搭配文字情境一起分析；結果只作初判，提醒以師傅現場檢查為準</td></tr>
+          <tr><td>人機協作（human-in-the-loop）</td><td>AI 負責快速整理資訊，人負責最終判斷</td><td>介面標示「AI 輔助判讀，僅供參考」，初篩結果交給專家模型與師傅參考</td></tr>
+          <tr><td>易用性評估：SUS 量表（Brooke, 1996）</td><td>10 題問卷快速衡量系統好不好用</td><td>研究方法規劃找 10～15 人操作後填 SUS，評估介面是否易懂</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <h2 id="features-title">特色：先免費初篩，再完整鑑定，最後用屋主的語言說出來</h2>
+    <div class="grid c3">
+      <div class="card c">
+        <h3>兩段式 AI 判讀</h3>
+        <p>CLIP 初篩先給方向，結果寫進專家模型的提示詞，而不是只丟一張照片給模型猜。</p>
+      </div>
+      <div class="card">
+        <h3>免費、免金鑰、照片不上傳</h3>
+        <p>初篩在瀏覽器內執行（Web Worker、q8 量化模型約 150MB），初篩階段照片不離開使用者的裝置。</p>
+      </div>
+      <div class="card y">
+        <h3>白話的屋主重點</h3>
+        <p>報告開頭先回答四件事：嚴不嚴重、水從哪來、要花多少找誰修、下一步做什麼。</p>
+      </div>
+      <div class="card">
+        <h3>五維風險雷達</h3>
+        <p>潮濕滲透、表面粉化、鋼筋受損、黴菌致敏、修繕急迫，各以 0～100 分呈現。</p>
+      </div>
+      <div class="card p">
+        <h3>從病徵一路到處方</h3>
+        <p>病徵熱點、滲漏根因、三階段修繕處方，附預算級距、材料與工期。</p>
+      </div>
+      <div class="card">
+        <h3>自動化測試</h3>
+        <p>以 Playwright 自動跑完「上傳、初篩、鑑定、報告」整個流程並截圖驗證。</p>
+      </div>
+    </div>
+    <div class="grid c2" style="margin-top:28px;">
+      <figure>
+        <img src="/about/prescreen.png" alt="AI 影像初篩結果：滲水水漬黃斑 49.0% 最高，其次為正常牆面 17.6%、黑色黴斑 15.6%、壁癌白華粉化 7.5%、漆面起泡剝落 5.4%、牆面裂縫 4.8%" loading="lazy" width="1246" height="578">
+        <figcaption>AI 影像初篩：範例照片最接近「滲水水漬黃斑」49.0%，在瀏覽器內約 10～12 秒完成（含首次下載模型）。</figcaption>
+      </figure>
+      <figure>
+        <img src="/about/owner-summary.png" alt="報告上方的屋主重點區塊：需要盡快處理、急迫度 85 分，下方三格為水最可能從哪裡來、大概要花多少與找誰修、下一步" loading="lazy" width="1280" height="900">
+        <figcaption>屋主重點：先用白話給結論，再列出漏水來源、費用與施工方式、下一步。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="tech" aria-labelledby="tech-title">
+    <h2 id="tech-title">技術：引用 3 個 GitHub Skill 強化 App</h2>
+    <p class="lead">依課程要求，從 GitHub 找到可增強 Web App 的 Skill，參考其做法融入作品。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:20%;">Skill</th><th style="width:22%;">Repo</th><th style="width:26%;">簡介</th><th>本專題參考的做法與改善</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>transformers-js</td>
+            <td><a href="https://github.com/huggingface/skills/tree/main/skills/transformers-js">huggingface/skills</a></td>
+            <td>Hugging Face 官方 Skill，教你用 Transformers.js 在瀏覽器直接跑 Hub 上的模型</td>
+            <td>用 pipeline() 建立零樣本影像分類、選用 CLIP、WASM＋q8 量化、Web Worker 背景執行並顯示下載進度。改善：舊版只靠付費雲端模型，新版在正式網址就有免費的真實 AI 結果</td>
+          </tr>
+          <tr>
+            <td>frontend-design</td>
+            <td><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">anthropics/skills</a></td>
+            <td>介面設計與寫作原則：用使用者看得懂的白話、最重要的資訊放最前面</td>
+            <td>報告開頭新增「屋主重點」，並把「師傅認證」字樣改成「AI 輔助判讀，僅供參考」。改善：舊版資訊多、術語多，屋主不易看出嚴不嚴重</td>
+          </tr>
+          <tr>
+            <td>webapp-testing</td>
+            <td><a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">anthropics/skills</a></td>
+            <td>教 AI 用 Playwright 操作網頁、等待結果並截圖檢查</td>
+            <td>自動跑完整流程並截圖。改善：舊版只能手動點測；自動測試也抓到範例照片因 Git LFS 未啟用而破圖的問題</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px;">技術堆疊</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%;">層級</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td>前端</td><td>React 19、Vite、TypeScript、Tailwind CSS</td></tr>
+          <tr><td>AI 影像初篩</td><td>Transformers.js＋Xenova/clip-vit-base-patch32（q8 量化，瀏覽器 WASM、Web Worker）</td></tr>
+          <tr><td>專家鑑定與問師傅</td><td>Hugging Face Inference：google/gemma-3-12b-it 多模態模型</td></tr>
+          <tr><td>語音</td><td>瀏覽器內建語音合成（Web Speech API）</td></tr>
+          <tr><td>後端與部署</td><td>Vercel Serverless Functions、GitHub 版本控制、Vercel 自動部署</td></tr>
+          <tr><td>測試</td><td>Playwright（Chromium）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">限制與倫理：AI 是初步參考，不是最終鑑定</h2>
+    <div class="grid c2">
+      <div class="card">
+        <h3>初篩有誤差</h3>
+        <p>CLIP 沒有用壁癌照片訓練過，分數只能當初步判斷；要更準需以分類好的牆面照片微調模型。</p>
+      </div>
+      <div class="card">
+        <h3>雲端模型需要付費</h3>
+        <p>線上版尚未設定 Hugging Face 金鑰，「專家鑑定」與「問師傅」目前顯示示範內容；呼叫 Gemma 3 12B 需付費。</p>
+      </div>
+      <div class="card">
+        <h3>第一次使用較慢</h3>
+        <p>初篩第一次需下載約 150MB 模型，手機或慢速網路要等待，之後由瀏覽器快取。</p>
+      </div>
+      <div class="card">
+        <h3>尚待實測評估</h3>
+        <p>病徵辨識正確率、重複診斷一致性與 SUS 易用性評估尚未實測，列為後續工作。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="refs" aria-labelledby="refs-title">
+    <h2 id="refs-title">參考文獻</h2>
+    <ol class="refs">
+      <li>Akerlof, G. A. (1970). <a href="https://doi.org/10.2307/1879431">The market for "lemons": Quality uncertainty and the market mechanism</a>. <i>Quarterly Journal of Economics</i>, 84(3), 488–500.</li>
+      <li>Brooke, J. (1996). <a href="https://www.semanticscholar.org/paper/SUS:-A-'Quick-and-Dirty'-Usability-Scale-Brooke/79596de8da82cbb219e88b45c808b052606f765d">SUS: A "quick and dirty" usability scale</a>. In <i>Usability Evaluation in Industry</i>.</li>
+      <li>Cha, Y.-J., Choi, W., &amp; Büyüköztürk, O. (2017). <a href="https://doi.org/10.1111/mice.12263">Deep learning-based crack damage detection using convolutional neural networks</a>. <i>Computer-Aided Civil and Infrastructure Engineering</i>, 32(5), 361–378.</li>
+      <li>Kung, R.-Y. et al. (2021). <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1155/2021/5598690">外牆缺陷影像辨識研究（以壁癌為例）</a>.</li>
+      <li>Radford, A. et al. (2021). <a href="https://arxiv.org/abs/2103.00020">Learning transferable visual models from natural language supervision</a>. <i>ICML 2021</i>.</li>
+      <li>GPT-4V 多模態模型評測 (2024). <a href="https://arxiv.org/html/2401.17600v1">arXiv:2401.17600</a>.</li>
+      <li>World Health Organization (2009). <a href="https://iris.who.int/handle/10665/164348">WHO guidelines for indoor air quality: Dampness and mould</a>.</li>
+      <li>自由財經 (2026). <a href="https://ec.ltn.com.tw/article/breakingnews/5652438">第 3 季住宅屋齡統計</a>.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  AquaCure AI 結構健檢師｜生成式 AI 課程個人專題｜<a href="/">回到系統</a>
+</footer>
+
+</body>
+</html>

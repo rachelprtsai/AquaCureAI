@@ -152,6 +152,10 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-4 shrink-0">
+            <a href="/about.html" className="text-cyan-800 hover:text-cyan-950 font-medium transition-colors">
+              專題說明
+            </a>
+            <span aria-hidden="true">·</span>
             <button
               onClick={() => setIsCertificateOpen(true)}
               className="text-cyan-800 hover:text-cyan-950 font-medium transition-colors"
