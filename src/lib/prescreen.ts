@@ -20,6 +20,24 @@ export const PRESCREEN_LABELS: PrescreenLabel[] = [
   { key: 'normal', zh: '正常牆面', prompt: 'a clean undamaged painted wall' },
 ];
 
+// 「不是牆面」的對照類別：CLIP 零樣本分類一定會在給定類別中挑一個，
+// 如果只給 6 個牆面類別，連電腦截圖也會被硬分成「黑色黴斑」之類。
+// 加入這些對照類別後，若照片比較像它們，就判定為「可能不是牆面照片」。
+export const NON_WALL_LABELS: PrescreenLabel[] = [
+  { key: 'screenshot', zh: '電腦或手機畫面截圖', prompt: 'a screenshot of a computer or phone screen with text and buttons' },
+  { key: 'document', zh: '文件或文字', prompt: 'a document or page with printed text' },
+  { key: 'person', zh: '人物', prompt: 'a person or a face' },
+  { key: 'animal', zh: '動物', prompt: 'an animal or a pet' },
+  { key: 'food', zh: '食物', prompt: 'a plate of food' },
+  { key: 'outdoor', zh: '戶外風景', prompt: 'an outdoor landscape with sky and trees' },
+  { key: 'object', zh: '一般物品', prompt: 'a product or object on a table' },
+];
+
+/** 牆面可能性低於這個值，就提醒使用者照片可能不是牆面 */
+export const WALL_SCORE_THRESHOLD = 0.5;
+/** 最高分類別低於這個值，代表模型沒有把握 */
+export const LOW_CONFIDENCE_THRESHOLD = 0.35;
+
 export interface PrescreenItem {
   key: string;
   label: string; // 中文類別
@@ -30,7 +48,19 @@ export interface PrescreenResult {
   model: string;
   device: 'webgpu' | 'wasm';
   elapsedMs: number;
-  items: PrescreenItem[]; // 依分數由高到低
+  items: PrescreenItem[]; // 6 個牆面類別，依分數由高到低（已在牆面類別內重新正規化）
+  wallScore?: number; // 0-1：照片屬於牆面類別的總機率
+  nonWallTop?: { label: string; score: number }; // 最像的非牆面類別
+}
+
+/** 照片是否像牆面（舊紀錄沒有 wallScore 時視為是） */
+export function isLikelyWall(r: Pick<PrescreenResult, 'wallScore'>): boolean {
+  return (r.wallScore ?? 1) >= WALL_SCORE_THRESHOLD;
+}
+
+/** 最高分類別是否夠明確 */
+export function isConfident(r: Pick<PrescreenResult, 'items'>): boolean {
+  return (r.items[0]?.score ?? 0) >= LOW_CONFIDENCE_THRESHOLD;
 }
 
 export type PrescreenProgress = {
@@ -81,6 +111,7 @@ export function runPrescreen(
       type: 'classify',
       image: toAbsoluteImageUrl(imageSrc),
       labels: PRESCREEN_LABELS,
+      nonWallLabels: NON_WALL_LABELS,
     });
   });
 }

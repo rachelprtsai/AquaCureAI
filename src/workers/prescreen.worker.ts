@@ -27,24 +27,32 @@ async function getClassifier(onProgress: (p: any) => void) {
 }
 
 self.addEventListener('message', async (e: MessageEvent) => {
-  const { id, type, image, labels } = e.data || {};
+  const { id, type, image, labels, nonWallLabels = [] } = e.data || {};
   if (type !== 'classify') return;
   try {
     const t0 = performance.now();
     const classifier = await getClassifier((p) => self.postMessage({ id, type: 'progress', data: p }));
     self.postMessage({ id, type: 'progress', data: { status: 'inferring' } });
-    const prompts = (labels as Labels).map((l) => l.prompt);
-    const output = await classifier(image, prompts, { hypothesis_template: 'a photo of {}' });
-    const items = (output as { label: string; score: number }[])
-      .map((o) => {
-        const found = (labels as Labels).find((l) => l.prompt === o.label);
-        return { key: found?.key || o.label, label: found?.zh || o.label, score: o.score };
-      })
+    const wall = labels as Labels;
+    const other = nonWallLabels as Labels;
+    const prompts = [...wall, ...other].map((l) => l.prompt);
+    const output = (await classifier(image, prompts, { hypothesis_template: 'a photo of {}' })) as {
+      label: string;
+      score: number;
+    }[];
+    const scoreOf = (l: { prompt: string }) => output.find((o) => o.label === l.prompt)?.score ?? 0;
+    // 牆面類別的總機率；6 個牆面類別在其中重新正規化，方便比較
+    const wallScore = wall.reduce((s, l) => s + scoreOf(l), 0);
+    const items = wall
+      .map((l) => ({ key: l.key, label: l.zh, score: wallScore > 0 ? scoreOf(l) / wallScore : 0 }))
       .sort((a, b) => b.score - a.score);
+    const nonWallTop = other
+      .map((l) => ({ label: l.zh, score: scoreOf(l) }))
+      .sort((a, b) => b.score - a.score)[0];
     self.postMessage({
       id,
       type: 'result',
-      data: { model: MODEL_ID, device, elapsedMs: Math.round(performance.now() - t0), items },
+      data: { model: MODEL_ID, device, elapsedMs: Math.round(performance.now() - t0), items, wallScore, nonWallTop },
     });
   } catch (err: any) {
     self.postMessage({ id, type: 'error', error: err?.message || String(err) });
