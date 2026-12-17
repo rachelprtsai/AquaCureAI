@@ -33,9 +33,13 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const loadFile = (file: File | undefined) => {
+    if (file && !file.type.startsWith('image/')) {
+      setError('請選擇照片檔（JPG、PNG 或 WebP）');
+      return;
+    }
     if (file) {
+      setError(null);
       setImageFile(file);
       setSelectedPresetId('');
       setPrescreen(null);
@@ -44,6 +48,8 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         .catch(() => setError('照片讀取失敗，請換一張試試'));
     }
   };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => loadFile(e.target.files?.[0]);
 
   const handleSelectPreset = (preset: DiagnosisReport) => {
     setSelectedPresetId(preset.id);
@@ -56,6 +62,10 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
   };
 
   const handleDiagnose = async () => {
+    if (!selectedPresetId && !imagePreview) {
+      setError('請先上傳一張牆面照片，或選擇上方的範例案例');
+      return;
+    }
     setLoading(true);
     setError(null);
 
@@ -76,7 +86,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           imageBase64: imagePreview.startsWith('data:') ? imagePreview : undefined,
-          imagePath: !imagePreview.startsWith('data:') && imagePreview ? imagePreview : '/assets/aistudio/_____f96f79e1.jpg',
+          imagePath: !imagePreview.startsWith('data:') && imagePreview ? imagePreview : undefined,
           houseAge,
           locationCategory,
           userContext,
@@ -94,7 +104,8 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         throw new Error(`伺服器暫時無法回應（${res.status}），請稍後再試`);
       }
       if (data.success && data.data) {
-        onSuccess({ ...data.data, prescreen: prescreen || undefined });
+        // 報告顯示使用者自己上傳的照片，而不是伺服器回傳的範例圖
+        onSuccess({ ...data.data, imagePath: imagePreview || data.data.imagePath, prescreen: prescreen || undefined });
         onClose();
       } else {
         throw new Error(data.error || '診斷未能成功完成');
@@ -156,8 +167,22 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         <div className="mt-4">
           <span className="text-xs font-semibold text-slate-700 block mb-1.5">照片來源</span>
           <div
+            role="button"
+            tabIndex={0}
+            aria-label={imagePreview ? '更換照片' : '上傳牆面照片'}
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-cyan-600 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50 hover:bg-cyan-50/30 transition-colors relative min-h-[140px]"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              loadFile(e.dataTransfer.files?.[0]);
+            }}
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 border-2 border-dashed border-slate-300 hover:border-cyan-600 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50 hover:bg-cyan-50/30 transition-colors relative min-h-[140px]"
           >
             <input
               ref={fileInputRef}
@@ -197,10 +222,11 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         {/* Form Inputs: House Age, Location, Situation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           <div>
-            <label className="text-xs font-semibold text-slate-700 block mb-1">
+            <label htmlFor="house-age" className="text-xs font-semibold text-slate-700 block mb-1">
               建築估計屋齡（年）
             </label>
             <input
+              id="house-age"
               type="number"
               min={1}
               max={80}
@@ -211,10 +237,12 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-700 block mb-1">
+            <label htmlFor="location-category" className="text-xs font-semibold text-slate-700 block mb-1">
               病徵所處空間位置
             </label>
             <input
+              id="location-category"
+              maxLength={60}
               type="text"
               value={locationCategory}
               onChange={(e) => setLocationCategory(e.target.value)}
@@ -225,10 +253,12 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         </div>
 
         <div className="mt-4">
-          <label className="text-xs font-semibold text-slate-700 block mb-1">
+          <label htmlFor="user-context" className="text-xs font-semibold text-slate-700 block mb-1">
             屋況補充情境（下雨、洗澡、水管走向等觀察）
           </label>
           <textarea
+            id="user-context"
+            maxLength={600}
             rows={3}
             value={userContext}
             onChange={(e) => setUserContext(e.target.value)}
