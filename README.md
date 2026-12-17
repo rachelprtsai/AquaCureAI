@@ -38,7 +38,7 @@
 
 - **影像初篩**：[`Xenova/clip-vit-base-patch32`](https://huggingface.co/Xenova/clip-vit-base-patch32)，透過 Transformers.js 在 Web Worker 執行（8 位元量化，約 150MB，第一次下載後由瀏覽器快取）。不需金鑰、沒有推論費用。初篩結果會一併提供給後端模型參考。
 - **鑑定報告**：預設 `google/gemma-3-12b-it`，經 Hugging Face Inference（`@huggingface/inference`）呼叫，可用環境變數 `HF_MODEL` 更換。
-- **沒有設定 `HF_TOKEN` 時**：後端不會呼叫模型，而是回傳內建的範例報告（示範模式），方便在沒有金鑰的環境檢視介面。
+- **沒有設定 `HF_TOKEN` 時（示範模式）**：後端不呼叫模型，改依「AI 影像初篩」最接近的類別挑一份對應的示範報告，並在報告上方標示「示範報告」；初篩判斷不是牆面時不產生報告。沒有先做初篩則回傳預設範例。
 
 ## 參考的 Skills
 
