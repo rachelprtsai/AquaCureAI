@@ -1,7 +1,7 @@
 import { HfInference } from '@huggingface/inference';
-import { INITIAL_USER_CASE } from '../src/data/initialCase';
-import { prescreenToPromptText } from '../src/lib/prescreenPrompt';
-import { parseImageDataUrl, sanitizeDiagnoseInput, validateReport } from '../src/lib/requestGuard';
+import { INITIAL_USER_CASE } from '../src/data/initialCase.js';
+import { prescreenToPromptText } from '../src/lib/prescreenPrompt.js';
+import { parseImageDataUrl, sanitizeDiagnoseInput, validateReport } from '../src/lib/requestGuard.js';
 
 const hfModel = process.env.HF_MODEL || 'google/gemma-3-12b-it';
 
