@@ -10,7 +10,8 @@ import { AudioMasterBroadcast } from './components/AudioMasterBroadcast';
 import { UserFeedback } from './components/UserFeedback';
 import { NewInspectionModal } from './components/NewInspectionModal';
 import { CertificateExportModal } from './components/CertificateExportModal';
-import { PrescreenBars } from './components/PrescreenPanel';
+import { PrescreenBars, PrescreenNotice } from './components/PrescreenPanel';
+import { isLikelyWall } from './lib/prescreen';
 import { OwnerSummary } from './components/OwnerSummary';
 import { FeedbackHistory } from './components/FeedbackHistory';
 import {
@@ -102,9 +103,12 @@ export default function App() {
                 <h2 className="text-lg font-bold text-slate-900">AI 影像初篩結果</h2>
                 <span className="text-xs text-slate-500">瀏覽器本機執行 Transformers.js（CLIP 零樣本分類）</span>
               </div>
-              <p className="text-sm text-slate-700 mb-3">
-                最接近的類別：<strong>{report.prescreen.items[0]?.label}</strong>（{((report.prescreen.items[0]?.score || 0) * 100).toFixed(1)}%）。此結果為快速初篩，已提供給專家鑑定模型參考。
-              </p>
+              <PrescreenNotice result={report.prescreen} />
+              {isLikelyWall(report.prescreen) && (
+                <p className="text-sm text-slate-700 mb-3">
+                  最接近的類別：<strong>{report.prescreen.items[0]?.label}</strong>（{((report.prescreen.items[0]?.score || 0) * 100).toFixed(1)}%）。此結果為快速初篩，已提供給專家鑑定模型參考。
+                </p>
+              )}
               <PrescreenBars result={report.prescreen} />
             </div>
           </section>

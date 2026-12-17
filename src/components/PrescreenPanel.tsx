@@ -1,12 +1,37 @@
 import React, { useState } from 'react';
 import { ScanSearch, Loader2, Cpu, AlertCircle } from 'lucide-react';
-import { runPrescreen, PrescreenResult, PrescreenProgress } from '../lib/prescreen';
+import { runPrescreen, PrescreenResult, PrescreenProgress, isLikelyWall, isConfident } from '../lib/prescreen';
 
 interface PrescreenPanelProps {
   imageSrc: string;
   result: PrescreenResult | null;
   onResult: (r: PrescreenResult | null) => void;
 }
+
+/** 照片不像牆面、或分數太接近時的提醒 */
+export const PrescreenNotice: React.FC<{ result: PrescreenResult }> = ({ result }) => {
+  if (!isLikelyWall(result)) {
+    const like = result.nonWallTop ? `，看起來比較像「${result.nonWallTop.label}」` : '';
+    return (
+      <div className="mb-2 flex items-start gap-1.5 rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-xs text-amber-900" role="alert" data-testid="prescreen-not-wall">
+        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+        <span>
+          <strong>這張照片可能不是牆面</strong>（牆面可能性 {((result.wallScore ?? 0) * 100).toFixed(0)}%{like}）。
+          下方分數只是在 6 種牆面狀況中比較相對接近哪一個，沒有參考價值。請改上傳牆面、天花板或窗框的照片。
+        </span>
+      </div>
+    );
+  }
+  if (!isConfident(result)) {
+    return (
+      <div className="mb-2 flex items-start gap-1.5 rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-xs text-slate-700" data-testid="prescreen-low-confidence">
+        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+        <span>各類分數很接近，模型沒有把握，請以專家鑑定結果為準。</span>
+      </div>
+    );
+  }
+  return null;
+};
 
 export const PrescreenBars: React.FC<{ result: PrescreenResult; compact?: boolean }> = ({ result, compact }) => (
   <div className="space-y-1.5">
@@ -92,6 +117,7 @@ export const PrescreenPanel: React.FC<PrescreenPanelProps> = ({ imageSrc, result
 
       {result && !running && (
         <div className="mt-3">
+          <PrescreenNotice result={result} />
           <PrescreenBars result={result} />
           <p className="text-[11px] text-slate-500 mt-1">初篩結果會一併提供給專家鑑定模型參考，僅供初步判斷。</p>
         </div>
