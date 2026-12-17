@@ -55,15 +55,15 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
       style={{ boxShadow: '6px 6px 0 #111827' }}
       data-testid="feedback-history"
     >
-      <h2 className="text-lg font-bold text-slate-900">這次的判斷準嗎？存進我的鑑定紀錄</h2>
-      <p className="text-sm text-slate-600 mt-1">
+      <h2 className="text-xl font-bold text-slate-900">這次的判斷準嗎？存進我的鑑定紀錄</h2>
+      <p className="text-lg text-slate-600 mt-1">
         紀錄只存在你這台裝置的瀏覽器裡，不會上傳。你的回饋可以匯出成檔案，日後用來訓練更準的模型。
       </p>
 
       <div className="mt-4 grid gap-5 lg:grid-cols-2">
         {/* 回饋表單 */}
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-          <p className="text-sm font-bold text-slate-900">
+          <p className="text-lg font-bold text-slate-900">
             {top ? (
               <>AI 初篩判斷為「{top.label}」（{(top.score * 100).toFixed(1)}%），和你看到的一樣嗎？</>
             ) : (
@@ -80,7 +80,7 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
                   setSaved(false);
                 }}
                 aria-pressed={verdict === v.key}
-                className={`px-3 py-1.5 text-sm font-bold rounded-lg border-2 border-gray-900 ${
+                className={`px-3 py-1.5 text-lg font-bold rounded-lg border-2 border-gray-900 ${
                   verdict === v.key ? 'bg-cyan-800 text-white' : 'bg-white text-gray-900 hover:bg-cyan-50'
                 }`}
               >
@@ -90,12 +90,12 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
           </div>
 
           {verdict === 'incorrect' && (
-            <label className="block mt-3 text-sm text-slate-700">
+            <label className="block mt-3 text-lg text-slate-700">
               你覺得比較像哪一種？
               <select
                 value={correctKey}
                 onChange={(e) => setCorrectKey(e.target.value)}
-                className="mt-1 block w-full rounded-lg border-2 border-gray-900 bg-white px-2 py-1.5 text-sm"
+                className="mt-1 block w-full rounded-lg border-2 border-gray-900 bg-white px-2 py-1.5 text-lg"
               >
                 <option value="">請選擇</option>
                 {PRESCREEN_LABELS.map((l) => (
@@ -107,7 +107,7 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
             </label>
           )}
 
-          <label className="mt-3 flex items-start gap-2 text-sm text-slate-700">
+          <label className="mt-3 flex items-start gap-2 text-lg text-slate-700">
             <input
               type="checkbox"
               checked={withThumb}
@@ -120,24 +120,24 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
           <button
             type="button"
             onClick={handleSave}
-            className="mt-4 px-4 py-2 text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-lg border-2 border-gray-900"
+            className="mt-4 px-4 py-2 text-lg font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-lg border-2 border-gray-900"
             style={{ boxShadow: '3px 3px 0 #111827' }}
           >
             儲存到我的紀錄
           </button>
-          {saved && <p className="mt-2 text-sm font-bold text-emerald-700" role="status">已儲存到這台裝置。</p>}
+          {saved && <p className="mt-2 text-lg font-bold text-emerald-700" role="status">已儲存到這台裝置。</p>}
         </div>
 
         {/* 歷史紀錄 */}
         <div>
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-slate-900">我的鑑定紀錄（{history.length} 筆）</h3>
+            <h3 className="text-lg font-bold text-slate-900">我的鑑定紀錄（{history.length} 筆）</h3>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => exportHistory(history)}
                 disabled={!history.length}
-                className="px-3 py-1 text-xs font-bold rounded-lg border-2 border-gray-900 bg-white hover:bg-cyan-50 disabled:opacity-40"
+                className="px-3 py-1 text-base font-bold rounded-lg border-2 border-gray-900 bg-white hover:bg-cyan-50 disabled:opacity-40"
               >
                 匯出紀錄
               </button>
@@ -145,14 +145,14 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
                 type="button"
                 onClick={() => setHistory(clearHistory())}
                 disabled={!history.length}
-                className="px-3 py-1 text-xs font-bold rounded-lg border-2 border-gray-900 bg-white hover:bg-rose-50 disabled:opacity-40"
+                className="px-3 py-1 text-base font-bold rounded-lg border-2 border-gray-900 bg-white hover:bg-rose-50 disabled:opacity-40"
               >
                 清除全部
               </button>
             </div>
           </div>
           {history.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500">還沒有紀錄。儲存後，可以比較同一面牆不同時間的急迫度變化。</p>
+            <p className="mt-3 text-lg text-slate-500">還沒有紀錄。儲存後，可以比較同一面牆不同時間的急迫度變化。</p>
           ) : (
             <ul className="mt-3 space-y-2 max-h-72 overflow-y-auto pr-1">
               {history.map((r) => (
@@ -163,8 +163,8 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
                     <div className="w-12 h-12 rounded bg-slate-100 border border-slate-200" aria-hidden="true" />
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-slate-900 truncate">{r.caseTitle}</p>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-lg font-bold text-slate-900 truncate">{r.caseTitle}</p>
+                    <p className="text-base text-slate-600">
                       {fmt(r.savedAt)}｜急迫度 {r.urgency}
                       {r.prescreenTop && <>｜初篩 {r.prescreenTop.label}</>}
                       {r.feedback && (
@@ -175,7 +175,7 @@ export const FeedbackHistory: React.FC<{ report: DiagnosisReport }> = ({ report 
                   <button
                     type="button"
                     onClick={() => setHistory(removeRecord(r.id))}
-                    className="text-xs font-bold text-rose-700 hover:underline"
+                    className="text-base font-bold text-rose-700 hover:underline"
                     aria-label={`刪除 ${r.caseTitle} 的紀錄`}
                   >
                     刪除

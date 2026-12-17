@@ -36,35 +36,35 @@ export const OwnerSummary: React.FC<{ report: DiagnosisReport }> = ({ report }) 
     >
       <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
         <div className="shrink-0">
-          <span className={`inline-block rounded-xl border-2 border-gray-900 px-4 py-2 text-lg sm:text-xl font-extrabold ${verdict.tone}`}>
+          <span className={`inline-block rounded-xl border-2 border-gray-900 px-4 py-2 text-xl sm:text-2xl font-extrabold ${verdict.tone}`}>
             {verdict.label}
           </span>
-          <p className="mt-1.5 text-xs text-slate-600">急迫度 {urgency} 分（滿分 100）</p>
+          <p className="mt-1.5 text-base text-slate-600">急迫度 {urgency} 分（滿分 100）</p>
         </div>
         <div>
-          <h2 id="owner-summary-title" className="text-lg sm:text-xl font-bold text-slate-900">
+          <h2 id="owner-summary-title" className="text-xl sm:text-2xl font-bold text-slate-900">
             屋主重點：{verdict.advice}
           </h2>
-          <p className="text-xs text-slate-500 mt-1">以下為 AI 依照片與屋況推估的結果，實際狀況請以師傅現場檢查為準。</p>
+          <p className="text-base text-slate-500 mt-1">以下為 AI 依照片與屋況推估的結果，實際狀況請以師傅現場檢查為準。</p>
         </div>
       </div>
 
       <dl className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-          <dt className="text-sm font-bold text-slate-900">水最可能從哪裡來</dt>
-          <dd className="mt-1.5 text-sm text-slate-700 leading-relaxed line-clamp-4">{report.root_cause_analysis.primary_cause}</dd>
+          <dt className="text-lg font-bold text-slate-900">水最可能從哪裡來</dt>
+          <dd className="mt-1.5 text-lg text-slate-700 leading-relaxed line-clamp-4">{report.root_cause_analysis.primary_cause}</dd>
         </div>
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-          <dt className="text-sm font-bold text-slate-900">大概要花多少、找誰修</dt>
-          <dd className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-            <span className="block text-base font-bold text-slate-900">{rx.budget_range}</span>
+          <dt className="text-lg font-bold text-slate-900">大概要花多少、找誰修</dt>
+          <dd className="mt-1.5 text-lg text-slate-700 leading-relaxed">
+            <span className="block text-lg font-bold text-slate-900">{rx.budget_range}</span>
             <span className="block">{rx.difficulty_level}</span>
             {rx.recommended_timeline && <span className="block">工期：{rx.recommended_timeline}</span>}
           </dd>
         </div>
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-          <dt className="text-sm font-bold text-slate-900">下一步</dt>
-          <dd className="mt-1.5 text-sm text-slate-700 leading-relaxed">
+          <dt className="text-lg font-bold text-slate-900">下一步</dt>
+          <dd className="mt-1.5 text-lg text-slate-700 leading-relaxed">
             先止水、找出漏水源頭，再處理壁癌與重新油漆。
             <a href="#section-prescription" className="block mt-2 font-bold text-cyan-800 underline underline-offset-2 hover:text-cyan-950">
               查看三階段修繕步驟
