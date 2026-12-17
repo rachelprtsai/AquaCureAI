@@ -47,27 +47,27 @@ export default function App() {
         <section className="bg-white rounded-2xl border-4 border-gray-900 p-5 sm:p-6" style={{ boxShadow: '6px 6px 0 #111827' }}>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
-              <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-slate-500 mb-1">
                 <span className="flex items-center gap-1 font-medium text-slate-700">
                   <Home className="w-3.5 h-3.5 text-slate-400" />
                   {report.locationCategory}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>屋齡 {report.houseAge} 年</span>
+                <span className="whitespace-nowrap">屋齡 {report.houseAge} 年</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono">報告編號 #{report.id}</span>
+                <span className="font-mono break-all">報告編號 #{report.id}</span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 {report.caseTitle}
               </h1>
             </div>
 
             <div className="flex items-center gap-2 self-start lg:self-auto shrink-0">
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-base font-semibold bg-rose-50 text-rose-800 border border-rose-200">
                 <ShieldAlert className="w-4 h-4 text-rose-600" />
                 <span>急迫度指數：{report.radar_scores.urgency_index}/100</span>
               </span>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-base font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">
                 <CheckCircle2 className="w-4 h-4 text-cyan-600" />
                 <span>AI 輔助判讀，僅供參考</span>
               </span>
@@ -76,7 +76,7 @@ export default function App() {
 
           {/* Quick Context Summary */}
           {report.userContext && (
-            <div className="mt-4 p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
+            <div className="mt-4 p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 text-base text-slate-700 leading-relaxed flex items-start gap-2.5">
               <span className="font-bold text-slate-900 shrink-0">屋況陳述：</span>
               <span>{report.userContext}</span>
             </div>
@@ -84,7 +84,7 @@ export default function App() {
         </section>
 
         {report.demo && (
-          <div className="rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-sm text-amber-900" role="note" data-testid="demo-banner">
+          <div className="rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-lg text-amber-900" role="note" data-testid="demo-banner">
             <strong>示範報告：</strong>
             {report.demo.basedOn === 'prescreen'
               ? `目前網站未連接 AI 鑑定模型，以下內容是依「AI 影像初篩」最接近的類別（${report.prescreen?.items[0]?.label ?? '—'}）挑選的示範範本，不是針對這張照片的分析。`
@@ -109,12 +109,12 @@ export default function App() {
           <section id="section-prescreen" className="scroll-mt-20" data-testid="prescreen-result">
             <div className="bg-white rounded-2xl border-4 border-gray-900 p-5 sm:p-6" style={{ boxShadow: '6px 6px 0 #111827' }}>
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                <h2 className="text-lg font-bold text-slate-900">AI 影像初篩結果</h2>
-                <span className="text-xs text-slate-500">瀏覽器本機執行 Transformers.js（CLIP 零樣本分類）</span>
+                <h2 className="text-xl font-bold text-slate-900">AI 影像初篩結果</h2>
+                <span className="text-base text-slate-500">瀏覽器本機執行 Transformers.js（CLIP 零樣本分類）</span>
               </div>
               <PrescreenNotice result={report.prescreen} />
               {isLikelyWall(report.prescreen) && (
-                <p className="text-sm text-slate-700 mb-3">
+                <p className="text-lg text-slate-700 mb-3">
                   最接近的類別：<strong>{report.prescreen.items[0]?.label}</strong>（{((report.prescreen.items[0]?.score || 0) * 100).toFixed(1)}%）。此結果為快速初篩，已提供給專家鑑定模型參考。
                 </p>
               )}
@@ -159,7 +159,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 bg-white border-t border-slate-200 py-8 text-xs text-slate-500">
+      <footer className="mt-16 bg-white border-t border-slate-200 py-8 text-base text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <p className="font-semibold text-slate-700">

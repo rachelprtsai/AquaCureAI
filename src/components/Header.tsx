@@ -17,19 +17,19 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 border-b-4 border-gray-900" style={{ background: 'linear-gradient(90deg,#ffd400 0%,#ff8bd1 50%,#67e8f9 100%)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-16">
+        <div className="flex items-center justify-between gap-3 lg:gap-6 h-16">
           {/* Zone 1: Single text wordmark per top-bar contract */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-white border-2 border-gray-900 flex items-center justify-center text-gray-900" style={{ boxShadow: '3px 3px 0 #111827' }}>
+            <div className="hidden sm:flex w-10 h-10 rounded-xl bg-white border-2 border-gray-900 items-center justify-center text-gray-900" style={{ boxShadow: '3px 3px 0 #111827' }}>
               <Droplet className="w-5 h-5 text-blue-600" />
             </div>
-            <a href="/" className="text-lg font-extrabold tracking-tight text-gray-900 whitespace-nowrap bg-white/80 px-2 py-1 rounded-lg border-2 border-gray-900">
-              🏠 AquaCure AI 結構健檢師
+            <a href="/" className="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900 whitespace-nowrap bg-white/80 px-2 py-1 rounded-lg border-2 border-gray-900">
+              🏠 AquaCure AI<span className="hidden sm:inline"> 結構健檢師</span>
             </a>
           </div>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden md:flex items-center gap-3 text-sm font-bold text-gray-900">
+          <nav className="hidden xl:flex items-center gap-2 text-base font-bold text-gray-900">
             <a href="#section-symptoms" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">🔍 病徵</a>
             <a href="#section-radar" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">📊 雷達</a>
             <a href="#section-rootcause" className="bg-white/80 px-2.5 py-1 rounded-full border-2 border-gray-900 hover:bg-white transition-colors whitespace-nowrap">💧 根因</a>
@@ -43,31 +43,32 @@ export const Header: React.FC<HeaderProps> = ({
             {!isInitialCase && (
               <button
                 onClick={onResetCase}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-900 bg-white hover:bg-yellow-100 rounded-lg border-2 border-gray-900 transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-base font-bold text-gray-900 bg-white hover:bg-yellow-100 rounded-lg border-2 border-gray-900 transition-colors whitespace-nowrap"
                 style={{ boxShadow: '3px 3px 0 #111827' }}
                 title="回到使用者原始衛浴窗檯案例"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                <RefreshCw className="w-4 h-4" />
                 <span>返回案例</span>
               </button>
             )}
 
             <button
               onClick={onPrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-900 bg-white hover:bg-cyan-100 rounded-lg border-2 border-gray-900 transition-colors whitespace-nowrap"
+              aria-label="匯出鑑定書"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-base font-bold text-gray-900 bg-white hover:bg-cyan-100 rounded-lg border-2 border-gray-900 transition-colors whitespace-nowrap"
               style={{ boxShadow: '3px 3px 0 #111827' }}
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>匯出鑑定書</span>
+              <Printer className="w-4 h-4" />
+              <span className="hidden sm:inline">匯出鑑定書</span>
             </button>
 
             <button
               onClick={onNewDiagnosis}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-lg border-2 border-gray-900 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-base font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-lg border-2 border-gray-900 transition-colors whitespace-nowrap"
               style={{ boxShadow: '3px 3px 0 #111827' }}
             >
               <PlusCircle className="w-4 h-4 text-white" />
-              <span>✨ 新照片健檢</span>
+              <span><span className="hidden sm:inline">✨ </span>新照片健檢</span>
             </button>
           </div>
         </div>

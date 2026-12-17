@@ -119,16 +119,16 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
     <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
         <div>
-          <h3 className="text-base font-bold text-slate-900 tracking-tight">
+          <h3 className="text-lg font-bold text-slate-900 tracking-tight">
             五維結構健康與安全評估雷達
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-base text-slate-500 mt-0.5">
             依據 20 年結構防水鑑定標準，量化水氣滲透、粉化及鋼筋危害程度（0-100）
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-base text-slate-600 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={showBaseline}
@@ -143,9 +143,9 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-5">
         {/* Radar SVG Area */}
         <div className="lg:col-span-7 flex flex-col items-center justify-center relative">
-          <div className="relative w-full max-w-[340px] aspect-square">
+          <div className="relative w-full max-w-[480px] aspect-[440/348]">
             <svg
-              viewBox={`0 0 ${size} ${size}`}
+              viewBox={`-60 -14 ${size + 120} ${size + 28}`}
               className="w-full h-full overflow-visible"
               aria-label="結構健康雷達圖"
             >
@@ -185,7 +185,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
                     key={lvl}
                     x={center + 6}
                     y={y + 10}
-                    className="text-[9px] fill-slate-400 font-mono tabular-nums select-none"
+                    className="text-base fill-slate-400 font-mono tabular-nums select-none"
                   >
                     {lvl}
                   </text>
@@ -253,7 +253,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
                     y={y}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    className={`text-[11px] font-semibold transition-colors cursor-pointer select-none ${
+                    className={`text-xl font-semibold transition-colors cursor-pointer select-none ${
                       isHovered ? 'fill-cyan-800 font-bold' : 'fill-slate-700'
                     }`}
                     onMouseEnter={() => setHoveredIndex(i)}
@@ -266,7 +266,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
             </svg>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-slate-500 mt-2">
+          <div className="flex items-center gap-4 text-base text-slate-500 mt-2">
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-sm bg-cyan-700/30 border border-cyan-700 inline-block"></span>
               <span>本次檢測值</span>
@@ -284,15 +284,15 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
         <div className="lg:col-span-5 space-y-2.5">
           <div className="bg-slate-50 rounded-lg p-3 border border-slate-200 flex items-center justify-between mb-3">
             <div>
-              <span className="text-xs text-slate-500 block">全指標綜合風險均分</span>
-              <span className="text-xl font-bold font-mono tabular-nums text-slate-900">
+              <span className="text-base text-slate-500 block">全指標綜合風險均分</span>
+              <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
                 {overallScore}
-                <span className="text-xs text-slate-400 font-normal"> / 100</span>
+                <span className="text-base text-slate-400 font-normal"> / 100</span>
               </span>
             </div>
             <div className="text-right">
-              <span className="text-xs text-slate-500 block">整體風險定級</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded border text-rose-800 bg-rose-50 border-rose-200">
+              <span className="text-base text-slate-500 block">整體風險定級</span>
+              <span className="text-base font-semibold px-2 py-0.5 rounded border text-rose-800 bg-rose-50 border-rose-200">
                 {overallScore >= 75 ? '重度危害・需立即止漏' : overallScore >= 50 ? '中度異常・防護受損' : '輕度問題'}
               </span>
             </div>
@@ -317,13 +317,13 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {dim.icon}
-                    <span className="text-xs font-semibold text-slate-800">{dim.label}</span>
+                    <span className="text-base font-semibold text-slate-800">{dim.label}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${tier.color}`}>
+                    <span className={`text-base px-1.5 py-0.5 rounded border font-medium ${tier.color}`}>
                       {tier.label}
                     </span>
-                    <span className="text-sm font-bold font-mono tabular-nums text-slate-900 w-8 text-right">
+                    <span className="text-lg font-bold font-mono tabular-nums text-slate-900 w-8 text-right">
                       {val}
                     </span>
                   </div>
@@ -339,7 +339,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ scores }) => {
                   />
                 </div>
 
-                <p className="text-[11px] text-slate-500 mt-1 line-clamp-1">{dim.desc}</p>
+                <p className="text-base text-slate-500 mt-1 line-clamp-1">{dim.desc}</p>
               </div>
             );
           })}

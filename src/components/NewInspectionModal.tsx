@@ -124,8 +124,8 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
-            <h3 className="text-lg font-bold text-slate-900">啟動 AquaCure 多模態健檢</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h3 className="text-xl font-bold text-slate-900">啟動 AquaCure 多模態健檢</h3>
+            <p className="text-base text-slate-500 mt-0.5">
               上傳壁癌、滲水、窗框或天花板照片，搭配情境進行 5 大維度老屋結構推演
             </p>
           </div>
@@ -139,7 +139,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
 
         {/* Preset Fast Picker */}
         <div className="mt-4">
-          <span className="text-xs font-semibold text-slate-600 block mb-2">
+          <span className="text-base font-semibold text-slate-600 block mb-2">
             快速選擇實例（或自行上傳新照片）：
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -148,13 +148,13 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset)}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-base transition-all ${
                   selectedPresetId === preset.id
                     ? 'border-cyan-700 bg-cyan-50/70 text-cyan-950 font-bold shadow-xs'
                     : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
                 }`}
               >
-                <span className="font-mono text-[10px] text-slate-400 block mb-0.5">
+                <span className="font-mono text-base text-slate-400 block mb-0.5">
                   屋齡 {preset.houseAge} 年
                 </span>
                 <span className="line-clamp-1">{preset.caseTitle}</span>
@@ -165,7 +165,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
 
         {/* Upload Zone */}
         <div className="mt-4">
-          <span className="text-xs font-semibold text-slate-700 block mb-1.5">照片來源</span>
+          <span className="text-base font-semibold text-slate-700 block mb-1.5">照片來源</span>
           <div
             role="button"
             tabIndex={0}
@@ -199,7 +199,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
                   alt="預覽照片"
                   className="max-h-40 object-contain rounded-lg shadow-xs"
                 />
-                <span className="absolute bottom-1 right-2 text-[10px] bg-slate-900/80 text-white px-2 py-0.5 rounded backdrop-blur-xs">
+                <span className="absolute bottom-1 right-2 text-base bg-slate-900/80 text-white px-2 py-0.5 rounded backdrop-blur-xs">
                   點擊更換照片
                 </span>
               </div>
@@ -208,10 +208,10 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
                 <div className="w-10 h-10 rounded-full bg-cyan-100 text-cyan-800 flex items-center justify-center mx-auto mb-2">
                   <Upload className="w-5 h-5" />
                 </div>
-                <p className="text-xs font-semibold text-slate-800">
+                <p className="text-base font-semibold text-slate-800">
                   點擊或拖曳上傳病斑現場照片
                 </p>
-                <p className="text-[11px] text-slate-400 mt-0.5">支援 JPG、PNG、WebP</p>
+                <p className="text-base text-slate-400 mt-0.5">支援 JPG、PNG、WebP</p>
               </div>
             )}
           </div>
@@ -222,7 +222,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
         {/* Form Inputs: House Age, Location, Situation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           <div>
-            <label htmlFor="house-age" className="text-xs font-semibold text-slate-700 block mb-1">
+            <label htmlFor="house-age" className="text-base font-semibold text-slate-700 block mb-1">
               建築估計屋齡（年）
             </label>
             <input
@@ -232,12 +232,12 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
               max={80}
               value={houseAge}
               onChange={(e) => setHouseAge(Number(e.target.value))}
-              className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+              className="w-full px-3 py-2 text-base bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
             />
           </div>
 
           <div>
-            <label htmlFor="location-category" className="text-xs font-semibold text-slate-700 block mb-1">
+            <label htmlFor="location-category" className="text-base font-semibold text-slate-700 block mb-1">
               病徵所處空間位置
             </label>
             <input
@@ -247,13 +247,13 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
               value={locationCategory}
               onChange={(e) => setLocationCategory(e.target.value)}
               placeholder="例如：主臥室鄰衛浴外牆、頂樓天花板"
-              className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+              className="w-full px-3 py-2 text-base bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
             />
           </div>
         </div>
 
         <div className="mt-4">
-          <label htmlFor="user-context" className="text-xs font-semibold text-slate-700 block mb-1">
+          <label htmlFor="user-context" className="text-base font-semibold text-slate-700 block mb-1">
             屋況補充情境（下雨、洗澡、水管走向等觀察）
           </label>
           <textarea
@@ -263,12 +263,12 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
             value={userContext}
             onChange={(e) => setUserContext(e.target.value)}
             placeholder="請詳細描述摸起來是否微濕？是否有白華結晶毛狀析出？是否洗完澡後水痕會擴大？"
-            className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600 text-slate-800"
+            className="w-full px-3 py-2 text-base bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600 text-slate-800"
           />
         </div>
 
         {error && (
-          <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-center gap-2 text-xs text-rose-700">
+          <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-center gap-2 text-base text-rose-700">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -280,7 +280,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
+            className="px-4 py-2 text-base font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
           >
             取消
           </button>
@@ -288,7 +288,7 @@ export const NewInspectionModal: React.FC<NewInspectionModalProps> = ({
             type="button"
             onClick={handleDiagnose}
             disabled={loading}
-            className="px-5 py-2 text-xs font-bold text-white bg-cyan-800 hover:bg-cyan-900 rounded-lg transition-colors flex items-center gap-2 shadow-sm disabled:opacity-50"
+            className="px-5 py-2 text-base font-bold text-white bg-cyan-800 hover:bg-cyan-900 rounded-lg transition-colors flex items-center gap-2 shadow-sm disabled:opacity-50"
           >
             {loading ? (
               <>
