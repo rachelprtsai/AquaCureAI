@@ -1,97 +1,112 @@
----
-title: AquaCure AI 結構健檢師
-emoji: 🏠
-colorFrom: yellow
-colorTo: pink
-sdk: static
-pinned: false
-short_description: 老屋壁癌與滲漏水多模態影像智能診斷（Gemma）
----
-
 # AquaCure AI 結構健檢師
 
-20 年老屋結構鑑定與防水抓漏專家系統（由 AI Studio 初版移植，推論模型改為 Hugging Face Gemma）。目前採用**高對比、活潑可愛**的介面風格。
+老屋壁癌與滲漏水的 AI 初步健檢網頁。拍一張牆面照片，填上屋齡、位置與屋況，就能得到「屋主重點」與一份結構化的鑑定報告（五維雷達、滲漏根因、三階段修繕處方）。
 
-- **Hugging Face Space（靜態預覽）**：<https://huggingface.co/spaces/rachelprtsai/Project_GenAIApp>
-- **GitHub**：<https://github.com/rachelprtsai/GenAIApp>
+> **English summary:** AquaCure AI is a web app for a first-pass check of efflorescence, water stains and leaks in older homes. A CLIP model runs in the browser to prescreen the photo, then a multimodal Gemma 3 model writes a structured report in Traditional Chinese. It is a learning project, not a substitute for an on-site inspection.
 
-> 架構說明：專案已調整為可部署至 **Vercel**（Vite 前端 + `api/` Serverless Functions）。根目錄 `index.html` 現為 Vite/React 建置入口；HF 靜態預覽頁備份為 `index.static.html`（`index.vite.html` 亦保留原始 Vite 入口備份）。
+- **網站**：<https://aqua-cure-rouge.vercel.app>
+- **專題說明頁**：<https://aqua-cure-rouge.vercel.app/about.html>
+- **簡報（10 頁）**：<https://aqua-cure-rouge.vercel.app/deck.html>
+- **一頁摘要**：<https://aqua-cure-rouge.vercel.app/summary.html>
+
+> ⚠️ 本工具只提供初步參考，不能取代專業技師的現場勘查。
+
+## 解決什麼問題
+
+老屋屋主看到牆面起泡、白華或水漬時，常不知道問題多嚴重、水從哪裡來、該先找誰修。AquaCure AI 把「看照片 → 判斷病徵 → 推理水路 → 排出修繕順序」整理成一份看得懂的報告，讓屋主找師傅前心裡有底。
 
 ## 功能
-- 多模態影像診斷：上傳壁癌/滲水/窗框/天花板照片，結合屋齡、位置與屋況情境分析
-- 五維結構健康雷達：潮濕滲透度、表面粉化度、鋼筋受損風險、黴菌致敏危害、修繕急迫度
-- 滲漏根源與水氣路徑推理、三階段修繕處方箋（含預算/材料/工期）
-- 師傅語音播報（瀏覽器 TTS）與線上師傅諮詢（Q&A）
-- 鑑定書預覽與列印
-- 介面風格：高對比配色、活潑可愛的視覺設計（靜態預覽頁與 React 互動版基底已同步調整）
 
-## AI 影像初篩（Transformers.js，瀏覽器本機執行）
+| 功能 | 說明 | 主要程式 |
+| --- | --- | --- |
+| 照片上傳與壓縮 | 點選或拖放照片，前端轉成 JPEG 並縮到長邊 1280px，避免超過 Vercel 4.5MB 請求上限 | `src/components/NewInspectionModal.tsx`、`src/lib/compressImage.ts` |
+| AI 影像初篩 | 在瀏覽器內以 CLIP 零樣本分類，判斷照片較接近 6 類中的哪一類：壁癌白華粉化、滲水水漬黃斑、黑色黴斑、漆面起泡剝落、牆面裂縫、正常牆面 | `src/workers/prescreen.worker.ts`、`src/lib/prescreen.ts`、`src/components/PrescreenPanel.tsx` |
+| 專家鑑定報告 | 後端呼叫 Gemma 3 多模態模型，輸出病徵辨識、五維結構健康雷達（潮濕滲透度、表面粉化度、鋼筋受損風險、黴菌致敏危害、修繕急迫度）、滲漏根因與水氣路徑、三階段修繕處方（材料／預算／工期） | `api/diagnose.ts`、`server.ts` |
+| 屋主重點 | 報告最上方用白話整理嚴重程度與急迫度、水最可能從哪裡來、大概要花多少與找誰修、下一步 | `src/components/OwnerSummary.tsx` |
+| 師傅語音播報 | 使用瀏覽器內建語音合成（Web Speech API）朗讀報告 | `src/components/AudioMasterBroadcast.tsx` |
+| 鑑定書列印 | 預覽鑑定書並用瀏覽器列印（可另存 PDF） | `src/components/CertificateExportModal.tsx` |
+| 使用者回饋 | 「有幫助嗎」「好操作嗎」1～5 分、哪些部分有用、下一步打算、文字意見 | `src/components/UserFeedback.tsx`、`src/lib/experience.ts` |
+| 本機紀錄 | 每次鑑定與回饋存在瀏覽器（最多 50 筆紀錄、100 筆回饋），可匯出 JSON 或清除 | `src/components/FeedbackHistory.tsx`、`src/lib/history.ts` |
 
-在「新照片健檢」視窗選擇照片後，可按「開始初篩」，於瀏覽器內以 CLIP 零樣本影像分類判斷照片較接近哪一類病徵（壁癌白華粉化、滲水水漬黃斑、黑色黴斑、漆面起泡剝落、牆面裂縫、正常牆面）。結果會顯示在報告中，並作為提示一併送給後端專家鑑定模型參考。
+### 使用者資料如何累積
 
-- 模型：[`Xenova/clip-vit-base-patch32`](https://huggingface.co/Xenova/clip-vit-base-patch32)（8 位元量化版，約 150MB，首次下載後由瀏覽器快取）
-- 不需 Hugging Face 金鑰、不產生推論費用，照片不會上傳到伺服器
-- 程式：`src/workers/prescreen.worker.ts`（Web Worker）、`src/lib/prescreen.ts`、`src/components/PrescreenPanel.tsx`
+- 鑑定紀錄與回饋只存在使用者自己的瀏覽器（localStorage：`aquacure.history.v1`、`aquacure.experience.v1`），不會上傳到伺服器，也沒有帳號系統。
+- 使用者可在頁面上匯出 JSON 或清除全部紀錄。
+- 初篩在瀏覽器內執行，照片不會為了初篩而上傳；按下「開始專家鑑定分析」時，壓縮後的照片才會送到後端給 Gemma 分析，後端不保存照片。
 
-### 參考的 Skill
+## AI 模型
 
-- **transformers-js**（[huggingface/skills](https://github.com/huggingface/skills/tree/main/skills/transformers-js)）：Hugging Face 官方 Agent Skill，說明如何以 Transformers.js 在瀏覽器或 Node.js 執行 Hub 上的模型。本專案參考其 pipeline API、指定模型與 dtype、progress_callback 下載進度、在 Web Worker 中執行以免卡住畫面，以及重用單一 pipeline 的做法。
+- **影像初篩**：[`Xenova/clip-vit-base-patch32`](https://huggingface.co/Xenova/clip-vit-base-patch32)，透過 Transformers.js 在 Web Worker 執行（8 位元量化，約 150MB，第一次下載後由瀏覽器快取）。不需金鑰、沒有推論費用。初篩結果會一併提供給後端模型參考。
+- **鑑定報告**：預設 `google/gemma-3-12b-it`，經 Hugging Face Inference（`@huggingface/inference`）呼叫，可用環境變數 `HF_MODEL` 更換。
+- **沒有設定 `HF_TOKEN` 時**：後端不會呼叫模型，而是回傳內建的範例報告（示範模式），方便在沒有金鑰的環境檢視介面。
+
+## 參考的 Skills
+
+- **transformers-js**（[huggingface/skills](https://github.com/huggingface/skills/tree/main/skills/transformers-js)）：用 pipeline API、指定模型與 dtype、顯示下載進度、在 Web Worker 執行並重用同一個 pipeline。
+- **frontend-design**（[anthropics/skills](https://github.com/anthropics/skills)）：設計報告最上方的「屋主重點」摘要卡。
+- **webapp-testing**（[anthropics/skills](https://github.com/anthropics/skills)）：以瀏覽器自動化測試上傳、初篩與報告流程。
 
 ## 技術架構
-- **Frontend**: React 19 + Vite + TypeScript + Tailwind CSS
-- **Backend（可選/依部署方式）**:
-  - **Vercel**：`api/diagnose.ts`、`api/ask-master.ts`（Serverless Functions，呼叫 Hugging Face Inference）
-  - **本機/自架**：`server.ts`（Express + Vite middleware / 靜態檔服務）
-- **AI 模型（預設）**: `google/gemma-3-12b-it`（多模態 Gemma，支援影像+文字，兼顧品質與速度/成本）
-  - 備選：`google/gemma-3-27b-it`（品質更高、資源需求較大）、`google/gemma-3-4b-it`（更輕量，複雜結構化輸出品質可能較低）
-- **推論方式**: Hugging Face Inference（`@huggingface/inference`）
 
-## 本機執行（完整互動版）
+- **前端**：React 19、Vite、TypeScript、Tailwind CSS、motion、lucide-react
+- **後端**：
+  - Vercel：`api/diagnose.ts`（Serverless Function）
+  - 本機或 Docker：`server.ts`（Express，開發時搭配 Vite middleware）
+- **共用防護**：`src/lib/requestGuard.ts` 限制輸入長度（情境 600 字、位置 60 字、屋齡 0～150）、只接受 JPG／PNG／WebP 且小於約 4MB 的圖片、只允許讀取 `/assets` 內的範例圖，並檢查模型回傳的報告欄位是否完整
+- **安全標頭**：`vercel.json` 設定 `X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy`
 
-**前置需求**：Node.js 20+
+```
+api/diagnose.ts          Vercel 鑑定 API
+server.ts                本機／Docker 伺服器
+src/components/          介面元件
+src/lib/                 初篩、壓縮、紀錄、回饋、輸入防護
+src/workers/             CLIP 初篩 Web Worker
+public/about.html        專題說明頁
+public/deck.html         10 頁簡報
+public/summary.html      一頁摘要
+```
 
-1. 安裝依賴
-   ```bash
-   npm install
-   ```
-2. 設定環境變數（建立 `.env` 或 `.env.local`）
-   ```bash
-   HF_TOKEN=your_huggingface_token
-   # 可選，預設使用 google/gemma-3-12b-it
-   HF_MODEL=google/gemma-3-12b-it
-   PORT=7860
-   ```
-3. 啟動開發伺服器（Express + Vite）
-   ```bash
-   npm run dev
-   ```
-4. 開啟瀏覽器：`http://localhost:7860`（或終端顯示的埠號）
+## 本機執行
 
-> 未設定 `HF_TOKEN` 時，`/api/diagnose` 與 `/api/ask-master` 會回傳 fallback（範例資料/模擬回覆），方便在無金鑰環境下檢視 UI。  
-> 根目錄 `index.html` 已為 Vite 入口（可供本機開發與 Vercel 建置）；HF 靜態預覽頁備份於 `index.static.html`。若需恢復 HF `sdk: static` 預覽，請將 `index.static.html` 還原為 `index.html` 後再推送至對應 Space。
+需要 Node.js 20 以上。
 
-## Vercel 部署（建議作為公開 Web App）
-1. 將專案推送至 GitHub（本 repo：`github` remote）。
-2. 到 [Vercel](https://vercel.com) 匯入 GitHub 專案（Framework 可選 Vite）。
-3. 建置設定（通常可自動偵測）：
-   - Build Command：`npm run build`
-   - Output Directory：`dist`
-4. 在 Vercel Project Settings → Environment Variables 設定：
-   - `HF_TOKEN`：Hugging Face Access Token（必要，供 `api/diagnose`、`api/ask-master` 呼叫 Gemma）
-   - `HF_MODEL`：`google/gemma-3-12b-it`（可選）
-5. 部署後即可取得公開網址。`vercel.json` 已包含 SPA rewrite 設定（API 路徑除外）。
+```bash
+npm install
+cp .env.example .env    # 填入 HF_TOKEN（可省略，省略時為示範模式）
+npm run dev             # 開啟 http://localhost:7860
+```
 
-> 注意：請勿將 `HF_TOKEN` 提交至程式庫；Vercel Hobby 方案與 Hugging Face 推論皆可能有用量/額度限制。
+`.env` 可設定：
 
-## Hugging Face Spaces 部署
-- **靜態預覽（先前狀態）**：曾以 `sdk: static` + 根目錄靜態 `index.html` 提供預覽（節省資源）。目前 repo 根目錄 `index.html` 已改為 Vite 入口以支援 Vercel 建置；靜態預覽頁請見 `index.static.html`。
-  - 若要維持/恢復 HF 靜態預覽：可在推送至 HF 時將 `index.static.html` 還原為 `index.html`（或維持獨立分支/流程），並保持 `sdk: static`。
-- **完整互動版（Docker，自架/有配額時）**：保留 `server.ts` 與 `Dockerfile`，可在本機或具備運算配額的環境執行。
-  - Docker：`docker build -t aquacure . && docker run -p 7860:7860 -e HF_TOKEN=... aquacure`
+```bash
+HF_TOKEN=你的_huggingface_token
+HF_MODEL=google/gemma-3-12b-it   # 可省略
+PORT=7860                        # 可省略
+```
 
-## 模型選用建議
-- **`google/gemma-3-12b-it`（目前預設）**：在品質與成本/延遲間取得平衡的多模態 Gemma 3 指令模型，支援影像輸入，適合作為本專案在 HF Space 上的預設推論模型。
-- **`google/gemma-3-27b-it`**：Gemma 3 系列中理解與推理能力更強，對複雜繁中結構化 JSON（雷達分數、根因、三階段處方等）通常更穩定，但資源需求與延遲較高。
-- **`google/gemma-3-4b-it`**：最輕量，適合快速原型；對長篇、嚴格 schema 的 JSON 輸出穩定性需額外處理/重試。
+其他指令：`npm run build`（建置到 `dist/`）、`npm run lint`（TypeScript 型別檢查）、`npm start`（以 production 模式啟動 `server.ts`）。
 
-> 注意：實際可用性與費率依 Hugging Face Inference/Provider 當下狀態而定；若需穩定大量推論，建議搭配付費推論端點或專用硬體。
+Docker：
+
+```bash
+docker build -t aquacure .
+docker run -p 7860:7860 -e HF_TOKEN=你的_token aquacure
+```
+
+## 部署到 Vercel
+
+1. 在 Vercel 匯入此 GitHub repo（Framework 選 Vite，Build Command `npm run build`，Output `dist`）。
+2. 在 Project Settings → Environment Variables 設定 `HF_TOKEN`（必要，否則為示範模式），`HF_MODEL` 可選。
+3. `vercel.json` 已設定 SPA rewrite（`/api/*` 除外）與安全標頭。
+
+> 請勿把 `HF_TOKEN` 提交到程式庫（`.env` 已列入 `.gitignore`）。Vercel 與 Hugging Face 推論都有用量限制。
+
+## 限制
+
+- AI 只看得到照片表面，無法量測含水率或看到牆內管線，結果僅供參考。
+- 初篩是零樣本分類，對光線差或多種病徵混在一起的照片可能判斷錯誤。
+- 紀錄只存在單一瀏覽器，換裝置或清除瀏覽資料就會消失。
+
+## 其他檔案
+
+`index.static.html` 與 `index.vite.html` 是早期 Hugging Face 靜態預覽頁與 Vite 入口的備份，目前網站不使用。
