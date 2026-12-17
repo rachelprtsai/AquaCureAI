@@ -6,11 +6,12 @@ import dotenv from 'dotenv';
 import { HfInference } from '@huggingface/inference';
 import { INITIAL_USER_CASE } from './src/data/initialCase.ts';
 import { prescreenToPromptText } from './src/lib/prescreenPrompt.ts';
+import { parseImageDataUrl, safeAssetPath, sanitizeDiagnoseInput, validateReport } from './src/lib/requestGuard.ts';
 
 dotenv.config();
 
 const app = express();
-app.use(express.json({ limit: '50mb' }));
+app.use(express.json({ limit: '6mb' }));
 
 const port = Number(process.env.PORT) || 7860;
 const isProduction = process.env.NODE_ENV === 'production';
@@ -20,35 +21,24 @@ const hfToken = process.env.HF_TOKEN || process.env.HUGGINGFACEHUB_API_TOKEN || 
 const hfModel = process.env.HF_MODEL || 'google/gemma-3-12b-it';
 const hf = hfToken ? new HfInference(hfToken) : null;
 
-// Helper to convert local file to base64
+// Helper to convert a site image (/assets/...) to base64.
+// Only paths that pass safeAssetPath are read, and only from public/ or dist/ (no path traversal).
 function getLocalFileBase64(filePath: string): { mimeType: string; data: string } | null {
-  try {
-    let cleanPath = filePath;
-    if (cleanPath.startsWith('/')) {
-      cleanPath = '.' + cleanPath;
+  const safe = safeAssetPath(filePath);
+  if (!safe) return null;
+  for (const root of ['public', 'dist']) {
+    const base = path.resolve(process.cwd(), root);
+    const full = path.resolve(base, '.' + safe);
+    if (!full.startsWith(base + path.sep)) continue;
+    try {
+      if (fs.existsSync(full)) {
+        const ext = path.extname(full).toLowerCase();
+        const mimeType = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+        return { mimeType, data: fs.readFileSync(full).toString('base64') };
+      }
+    } catch (err) {
+      console.error('Error reading local file:', err);
     }
-    if (fs.existsSync(cleanPath)) {
-      const buffer = fs.readFileSync(cleanPath);
-      const ext = path.extname(cleanPath).toLowerCase();
-      let mimeType = 'image/jpeg';
-      if (ext === '.png') mimeType = 'image/png';
-      else if (ext === '.webp') mimeType = 'image/webp';
-      return {
-        mimeType,
-        data: buffer.toString('base64'),
-      };
-    }
-    // Also try public/assets...
-    const publicPath = path.join(process.cwd(), filePath.replace(/^\//, ''));
-    if (fs.existsSync(publicPath)) {
-      const buffer = fs.readFileSync(publicPath);
-      return {
-        mimeType: 'image/jpeg',
-        data: buffer.toString('base64'),
-      };
-    }
-  } catch (err) {
-    console.error('Error reading local file:', err);
   }
   return null;
 }
@@ -75,24 +65,19 @@ app.get('/api/initial-case', (_req, res) => {
 // 2. Multimodal Diagnostic Endpoint
 app.post('/api/diagnose', async (req, res) => {
   try {
-    const { imageBase64, imagePath, userContext, houseAge, locationCategory, prescreen } = req.body;
+    const { imageBase64, imagePath, userContext, houseAge, locationCategory, prescreen } = sanitizeDiagnoseInput(req.body);
 
     let imageData: { mimeType: string; data: string } | null = null;
-
-    if (imageBase64) {
-      const match = imageBase64.match(/^data:(image\/[a-zA-Z0-9.+_-]+);base64,(.+)$/);
-      if (match) {
-        imageData = {
-          mimeType: match[1],
-          data: match[2],
-        };
-      } else {
-        imageData = {
-          mimeType: 'image/jpeg',
-          data: imageBase64,
-        };
-      }
-    } else if (imagePath) {
+    try {
+      imageData = parseImageDataUrl(imageBase64);
+    } catch (e: any) {
+      const tooLarge = e?.message === 'IMAGE_TOO_LARGE';
+      return res.status(tooLarge ? 413 : 400).json({
+        success: false,
+        error: tooLarge ? '照片檔案太大，請換一張較小的照片再試' : '照片格式不支援，請改用 JPG、PNG 或 WebP',
+      });
+    }
+    if (!imageData && imagePath) {
       imageData = getLocalFileBase64(imagePath);
     }
 
@@ -182,7 +167,10 @@ ${prescreenToPromptText(prescreen) ? `【影像初篩參考】：${prescreenToPr
     });
 
     const resultText = response.choices?.[0]?.message?.content || '{}';
-    const parsedData = extractJson(resultText);
+    const parsedData = validateReport(extractJson(resultText));
+    if (!parsedData) {
+      return res.status(502).json({ success: false, error: 'AI 回傳的報告格式不完整，請再試一次' });
+    }
 
     res.json({
       success: true,
@@ -201,8 +189,7 @@ ${prescreenToPromptText(prescreen) ? `【影像初篩參考】：${prescreenToPr
     console.error('Diagnosis error:', error);
     res.status(500).json({
       success: false,
-      error: error.message || '多模態診斷分析時發生異常',
-      fallbackData: INITIAL_USER_CASE,
+      error: 'AI 鑑定暫時無法完成，請稍後再試',
     });
   }
 });

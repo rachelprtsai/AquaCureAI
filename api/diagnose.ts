@@ -1,6 +1,7 @@
 import { HfInference } from '@huggingface/inference';
 import { INITIAL_USER_CASE } from '../src/data/initialCase';
 import { prescreenToPromptText } from '../src/lib/prescreenPrompt';
+import { parseImageDataUrl, sanitizeDiagnoseInput, validateReport } from '../src/lib/requestGuard';
 
 const hfModel = process.env.HF_MODEL || 'google/gemma-3-12b-it';
 
@@ -23,16 +24,17 @@ export default async function handler(req: any, res: any) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const { imageBase64, imagePath, userContext, houseAge, locationCategory, prescreen } = body;
+    const { imageBase64, imagePath, userContext, houseAge, locationCategory, prescreen } = sanitizeDiagnoseInput(body);
 
     let imageData: { mimeType: string; data: string } | null = null;
-    if (imageBase64) {
-      const match = String(imageBase64).match(/^data:(image\/[a-zA-Z0-9.+_-]+);base64,(.+)$/);
-      if (match) {
-        imageData = { mimeType: match[1], data: match[2] };
-      } else {
-        imageData = { mimeType: 'image/jpeg', data: String(imageBase64) };
-      }
+    try {
+      imageData = parseImageDataUrl(imageBase64);
+    } catch (e: any) {
+      res.status(e?.message === 'IMAGE_TOO_LARGE' ? 413 : 400).json({
+        success: false,
+        error: e?.message === 'IMAGE_TOO_LARGE' ? '照片檔案太大，請換一張較小的照片再試' : '照片格式不支援，請改用 JPG、PNG 或 WebP',
+      });
+      return;
     }
 
     const hfToken = process.env.HF_TOKEN || process.env.HUGGINGFACEHUB_API_TOKEN || '';
@@ -124,7 +126,11 @@ ${prescreenToPromptText(prescreen) ? `【影像初篩參考】：${prescreenToPr
     });
 
     const resultText = response.choices?.[0]?.message?.content || '{}';
-    const parsedData = extractJson(resultText);
+    const parsedData = validateReport(extractJson(resultText));
+    if (!parsedData) {
+      res.status(502).json({ success: false, error: 'AI 回傳的報告格式不完整，請再試一次' });
+      return;
+    }
 
     res.status(200).json({
       success: true,
@@ -143,8 +149,7 @@ ${prescreenToPromptText(prescreen) ? `【影像初篩參考】：${prescreenToPr
     console.error('Diagnosis error:', error);
     res.status(500).json({
       success: false,
-      error: error?.message || '多模態診斷分析時發生異常',
-      fallbackData: INITIAL_USER_CASE,
+      error: 'AI 鑑定暫時無法完成，請稍後再試',
     });
   }
 }
