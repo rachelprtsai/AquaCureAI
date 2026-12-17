@@ -55,6 +55,7 @@ export interface DiagnosisReport {
   repair_prescription: RepairPrescription;
   audio_speech_script: string;
   prescreen?: PrescreenResult; // 瀏覽器端 Transformers.js 影像初篩結果
+  demo?: { basedOn: 'prescreen' | 'default' }; // 示範模式（伺服器未設定 HF_TOKEN）產生的報告
 }
 
 export interface ChatMessage {

@@ -2,6 +2,7 @@ import { HfInference } from '@huggingface/inference';
 import { INITIAL_USER_CASE } from '../src/data/initialCase.js';
 import { prescreenToPromptText } from '../src/lib/prescreenPrompt.js';
 import { parseImageDataUrl, sanitizeDiagnoseInput, validateReport } from '../src/lib/requestGuard.js';
+import { buildDemoReport, prescreenSaysNotWall } from '../src/data/demoReport.js';
 
 const hfModel = process.env.HF_MODEL || 'google/gemma-3-12b-it';
 
@@ -41,17 +42,14 @@ export default async function handler(req: any, res: any) {
     const hf = hfToken ? new HfInference(hfToken) : null;
 
     if (!hf) {
+      // 示範模式：沒有 HF_TOKEN，依初篩結果挑一份對應的示範報告
+      if (prescreenSaysNotWall(prescreen)) {
+        res.status(422).json({ success: false, error: '這張照片看起來不是牆面（AI 初篩判斷），目前為示範模式，無法產生報告。請改上傳牆面、天花板或窗框的照片。' });
+        return;
+      }
       res.status(200).json({
         success: true,
-        data: {
-          ...INITIAL_USER_CASE,
-          id: `case-${Date.now()}`,
-          createdAt: new Date().toISOString().split('T')[0],
-          houseAge: houseAge || 28,
-          locationCategory: locationCategory || '主臥衛浴隔間外牆',
-          userContext: userContext || INITIAL_USER_CASE.userContext,
-          imagePath: imagePath || INITIAL_USER_CASE.imagePath,
-        },
+        data: buildDemoReport({ houseAge, locationCategory, userContext, imagePath, prescreen }),
       });
       return;
     }

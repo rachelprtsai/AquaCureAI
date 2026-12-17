@@ -83,6 +83,15 @@ export default function App() {
           )}
         </section>
 
+        {report.demo && (
+          <div className="rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-sm text-amber-900" role="note" data-testid="demo-banner">
+            <strong>示範報告：</strong>
+            {report.demo.basedOn === 'prescreen'
+              ? `目前網站未連接 AI 鑑定模型，以下內容是依「AI 影像初篩」最接近的類別（${report.prescreen?.items[0]?.label ?? '—'}）挑選的示範範本，不是針對這張照片的分析。`
+              : '目前網站未連接 AI 鑑定模型，以下是固定的示範範本，不是針對這張照片的分析。先執行「AI 影像初篩」，示範內容會依照片類型調整。'}
+          </div>
+        )}
+
         {/* Owner-facing plain-language summary (frontend-design Skill) */}
         <OwnerSummary report={report} />
 
