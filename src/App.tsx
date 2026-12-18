@@ -175,6 +175,10 @@ export default function App() {
               專題說明
             </a>
             <span aria-hidden="true">·</span>
+            <a href="/deck.html" className="text-cyan-800 hover:text-cyan-950 font-medium transition-colors">
+              專題簡報
+            </a>
+            <span aria-hidden="true">·</span>
             <button
               onClick={() => setIsCertificateOpen(true)}
               className="text-cyan-800 hover:text-cyan-950 font-medium transition-colors"
